@@ -993,7 +993,7 @@
         <div class="body">
           <div class="num">0{{number}}</div>
           <h3><a href="{{this.url}}">{{this.heading}}</a></h3>
-          <div class="desc">{{{paragraphs this.description}}}</div>
+          <div class="desc">{{paragraphs this.description}}</div>
           {{#ifeq this.slug "transport-fleet"}}
           <a href="/contact?service={{this.slug}}" class="link">Book fleet</a>
           {{else}}
@@ -1552,4 +1552,4 @@
     loadMap(selectedLocation);
   }
 })();
-</script>
+        </script>
