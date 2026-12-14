@@ -1,0 +1,243 @@
+[
+  {
+    "path": "/",
+    "template": "home",
+    "layout": "_layout",
+    "data": ["settings", "services_tree", "home_services", "projects_latest", "articles_latest", "faqs", "reviews", "clients"],
+    "title": "Cold Snap Engineering | Refrigeration, AC, Fleet and Repairs in Kampala",
+    "description": "Cold Snap Engineering Services Limited: refrigeration, air-conditioning, industrial engineering, vehicle and motorcycle repair, and transport and fleet services in Kampala, Uganda.",
+    "og_image": "{{site.og_image}}",
+    "jsonld": ["organization", "website"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/about",
+    "template": "about",
+    "layout": "_layout",
+    "data": ["settings", "services_tree", "reviews", "clients"],
+    "title": "About | {{site.business_name}}",
+    "description": "{{site.tagline}}",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "About", "path": "/about" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/services",
+    "template": "services",
+    "layout": "_layout",
+    "data": ["settings", "services_tree"],
+    "title": "Services | {{site.business_name}}",
+    "description": "Refrigeration, air-conditioning, industrial engineering, vehicle and motorcycle repair, and transport and fleet services across Uganda.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Services", "path": "/services" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/services/:slug",
+    "template": "service",
+    "layout": "_layout",
+    "data": ["settings", "service", "related_services"],
+    "notFoundIfMissing": "service",
+    "title": "{{service.heading}} | {{site.business_name}}",
+    "description": "{{service.description}}",
+    "og_image": "{{service.image.public_id}}",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Services", "path": "/services" },
+      { "name": "{{service.heading}}", "path": "{{service.url}}" }
+    ],
+    "jsonld": ["organization", "service", "breadcrumb"],
+    "sitemap": { "list": "service_pages" }
+  },
+  {
+    "path": "/projects",
+    "template": "projects",
+    "layout": "_layout",
+    "data": ["settings", "projects_all"],
+    "title": "Projects | {{site.business_name}}",
+    "description": "Selected projects and endorsements delivered by Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Projects", "path": "/projects" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/projects/:slug",
+    "template": "project",
+    "layout": "_layout",
+    "data": ["settings", "project"],
+    "notFoundIfMissing": "project",
+    "title": "{{project.heading}} | {{site.business_name}}",
+    "description": "{{project.description}}",
+    "og_image": "{{project.image.public_id}}",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Projects", "path": "/projects" },
+      { "name": "{{project.heading}}", "path": "{{project.url}}" }
+    ],
+    "jsonld": ["organization", "project", "breadcrumb"],
+    "sitemap": { "list": "project_pages" }
+  },
+  {
+    "path": "/articles",
+    "template": "articles",
+    "layout": "_layout",
+    "data": ["settings", "articles_all"],
+    "title": "Articles | {{site.business_name}}",
+    "description": "Articles and insights from Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Articles", "path": "/articles" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/articles/:slug",
+    "template": "article",
+    "layout": "_layout",
+    "data": ["settings", "article"],
+    "notFoundIfMissing": "article",
+    "title": "{{article.heading}} | {{site.business_name}}",
+    "description": "{{article.description}}",
+    "og_image": "{{article.image.public_id}}",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Articles", "path": "/articles" },
+      { "name": "{{article.heading}}", "path": "{{article.url}}" }
+    ],
+    "jsonld": ["organization", "article", "breadcrumb"],
+    "sitemap": { "list": "article_pages" }
+  },
+  {
+    "path": "/faqs",
+    "template": "faqs",
+    "layout": "_layout",
+    "data": ["settings", "faqs"],
+    "title": "FAQ | {{site.business_name}}",
+    "description": "Frequently asked questions about Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "FAQ", "path": "/faqs" }
+    ],
+    "jsonld": ["organization", "faqpage", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/fleet",
+    "template": "fleet",
+    "layout": "_layout",
+    "data": ["settings", "services_tree"],
+    "title": "Fleet | {{site.business_name}}",
+    "description": "Rentals, deliveries, tours and corporate transport across Uganda.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Fleet", "path": "/fleet" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/contact",
+    "template": "contact",
+    "layout": "_layout",
+    "data": ["settings", "contact_service"],
+    "title": "Contact | {{site.business_name}}",
+    "description": "Get in touch with Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Contact", "path": "/contact" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/quote",
+    "template": "quote",
+    "layout": "_layout",
+    "data": ["settings", "contact_service"],
+    "title": "Request a Quote | {{site.business_name}}",
+    "description": "Request a quote from Cold Snap Engineering Services Limited.",
+    "noindex": true,
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Request a Quote", "path": "/quote" }
+    ],
+    "jsonld": ["organization", "breadcrumb"]
+  },
+  {
+    "path": "/documents",
+    "template": "documents",
+    "layout": "_layout",
+    "data": ["settings"],
+    "title": "Legal Documentation | {{site.business_name}}",
+    "description": "Registration, compliance and recommendation documents for Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Legal Documentation", "path": "/documents" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/location",
+    "template": "location",
+    "layout": "_layout",
+    "data": ["settings"],
+    "title": "Location | {{site.business_name}}",
+    "description": "Visit Cold Snap Engineering Services Limited in Luzira or Mutungo, Kampala.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Location", "path": "/location" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/privacy",
+    "template": "privacy",
+    "layout": "_layout",
+    "data": ["settings"],
+    "title": "Privacy | {{site.business_name}}",
+    "description": "Privacy policy for Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Privacy", "path": "/privacy" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/account",
+    "template": "account",
+    "layout": "_layout",
+    "data": ["settings"],
+    "title": "Account | {{site.business_name}}",
+    "description": "Sign in to your Cold Snap Engineering account.",
+    "noindex": true,
+    "jsonld": ["organization"]
+  },
+  {
+    "path": "/page/:slug",
+    "template": "page",
+    "layout": "_layout",
+    "data": ["settings", "page"],
+    "notFoundIfMissing": "page",
+    "title": "{{page.heading}} | {{site.business_name}}",
+    "description": "{{page.description}}",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "{{page.heading}}", "path": "{{page.url}}" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "list": "page_pages" }
+  }
+]
