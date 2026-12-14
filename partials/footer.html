@@ -1,0 +1,93 @@
+<footer class="site" role="contentinfo">
+  <div class="wrap">
+    <div>
+      <div class="brand">
+        <img src="/assets/img/logo.png" alt="{{#if site.business_name}}{{site.business_name}}{{else}}Cold Snap Engineering{{/if}} logo" width="44" height="44">
+      </div>
+      <p style="margin-top:12px;">
+        {{#if site.tagline}}
+        {{site.tagline}}
+        {{else}}
+        Engineering solutions you can trust. Keeping you cool and moving, always.
+        {{/if}}
+      </p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/documents">Legal Documentation</a></li>
+        <li><a href="/location">Location</a></li>
+        <li><a href="/faqs">FAQ</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/account">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="/contact?service=refrigeration-air-conditioning">Refrigeration and AC</a></li>
+        <li><a href="/contact?service=industrial-engineering">Industrial Engineering</a></li>
+        <li><a href="/contact?service=vehicle-motorcycle">Vehicle and Motorcycle</a></li>
+        <li><a href="/contact?service=transport-fleet">Transport and Fleet</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>
+          {{#if site.address_luzira}}
+          Luzira: {{site.address_luzira}}
+          {{else}}
+          Luzira: Old Portbell Road, Kampala
+          {{/if}}
+        </li>
+        <li>
+          {{#if site.address_mutungo}}
+          Mutungo: {{site.address_mutungo}}
+          {{else}}
+          Mutungo: Mutungo, Kampala
+          {{/if}}
+        </li>
+        <li>P.O Box 135931</li>
+        <li>
+          {{#if site.phone_primary}}
+          <a href="{{site.phone_primary_tel}}">{{site.phone_primary}}</a>
+          {{else}}
+          <a href="tel:+256778336419">+256 778 336 419 (WhatsApp)</a>
+          {{/if}}
+          {{#if site.whatsapp_link}}
+          (<a href="{{site.whatsapp_link}}" target="_blank" rel="noopener">WhatsApp</a>)
+          {{/if}}
+        </li>
+        <li>
+          {{#if site.phone_secondary}}
+          <a href="tel:{{digits site.phone_secondary}}">{{site.phone_secondary}}</a>
+          {{else}}
+          <a href="tel:+256706698915">+256 706 698 915</a>
+          {{/if}}
+        </li>
+        <li>
+          {{#if site.email_support}}
+          <a href="mailto:{{site.email_support}}">{{site.email_support}}</a>
+          {{else}}
+          <a href="mailto:support@coldsnapengineering.com">support@coldsnapengineering.com</a>
+          {{/if}}
+        </li>
+        <li>
+          {{#if site.tiktok_url}}
+          <a href="{{site.tiktok_url}}" target="_blank" rel="noopener">TikTok @coldsnap04</a>
+          {{else}}
+          <a href="https://www.tiktok.com/@coldsnap04" target="_blank" rel="noopener">TikTok @coldsnap04</a>
+          {{/if}}
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>&copy; {{year}} {{#if site.business_name}}{{site.business_name}}{{else}}Cold Snap Engineering Services Ltd.{{/if}} All rights reserved.</span>
+    <span>Kampala, Uganda</span>
+  </div>
+</footer>
