@@ -37,8 +37,8 @@
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Preloads & Fonts -->
-  <link rel="preload" href="1.jpg" as="image">
-  <link rel="preload" href="coldsnap.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/1.jpg" as="image">
+  <link rel="preload" href="/assets/coldsnap.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@
     /* ---------- Fonts ---------- */
     @font-face {
       font-family: 'ColdSnap';
-      src: url('coldsnap.ttf') format('truetype');
+      src: url('/assets/coldsnap.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -1372,14 +1372,14 @@
 
         <!-- Gear 1 -->
         <g class="g1">
-          <image href="gear.svg" width="1024" height="1024"/>
+          <image href="/assets/gear.svg" width="1024" height="1024"/>
         </g>
 
         <!-- Gear 2 -->
         <g transform="translate(686 -49) scale(1)">
           <g id="gear2Pos">
             <g id="gear2Spin">
-              <image href="gear.svg" width="1024" height="1024"/>
+              <image href="/assets/gear.svg" width="1024" height="1024"/>
             </g>
           </g>
         </g>
@@ -1395,7 +1395,7 @@
           <g id="wrenchCrank2">
             <g id="wrenchCrank1">
               <g id="wrench">
-                <image href="reach.svg" width="1024" height="1024"/>
+                <image href="/assets/reach.svg" width="1024" height="1024"/>
               </g>
             </g>
           </g>
@@ -1404,7 +1404,7 @@
         <!-- Snowflake enters after wrench rests -->
         <g id="snowPos">
           <g class="snowIn">
-            <image href="snow.svg" width="1024" height="1024"/>
+            <image href="/assets/snow.svg" width="1024" height="1024"/>
           </g>
         </g>
       </svg>
@@ -1430,7 +1430,7 @@
   <header class="site" role="banner">
     <div class="inner">
       <a href="index.html" class="brand" aria-label="Cold Snap Engineering home">
-        <img src="logo.png" alt="Cold Snap Engineering logo" width="38" height="38">
+        <img src="/assets/logo.png" alt="Cold Snap Engineering logo" width="38" height="38">
         <span class="logo-text">ColdSnap</span>
       </a>
       <nav class="primary" aria-label="Primary">
@@ -1453,7 +1453,7 @@
     <div>
       <div class="panel-top">
         <a href="index.html" class="panel-brand" aria-label="Cold Snap Engineering home">
-          <img src="logo.png" alt="Cold Snap Engineering logo" width="34" height="34">
+          <img src="/assets/logo.png" alt="Cold Snap Engineering logo" width="34" height="34">
           <span>ColdSnap</span>
         </a>
         <button class="panel-close" id="panelClose" type="button" aria-label="Close menu">&times;</button>
@@ -1484,16 +1484,16 @@
     <section class="hero" id="top" aria-label="Hero">
       <div class="hero-slides" id="heroSlides">
         <div class="slide active">
-          <img src="1.jpg" alt="Engineering team working on a refrigeration system" width="1920" height="1080" fetchpriority="high">
+          <img src="/assets/1.jpg" alt="Engineering team working on a refrigeration system" width="1920" height="1080" fetchpriority="high">
         </div>
         <div class="slide">
-          <img src="2.jpg" alt="Industrial engineering equipment in a plant" width="1920" height="1080" loading="lazy">
+          <img src="/assets/2.jpg" alt="Industrial engineering equipment in a plant" width="1920" height="1080" loading="lazy">
         </div>
         <div class="slide">
-          <img src="3.jpg" alt="Vehicle and motorcycle repair workshop" width="1920" height="1080" loading="lazy">
+          <img src="/assets/3.jpg" alt="Vehicle and motorcycle repair workshop" width="1920" height="1080" loading="lazy">
         </div>
         <div class="slide">
-          <img src="4.jpg" alt="Fleet of transport vehicles ready for service" width="1920" height="1080" loading="lazy">
+          <img src="/assets/4.jpg" alt="Fleet of transport vehicles ready for service" width="1920" height="1080" loading="lazy">
         </div>
       </div>
 
@@ -1583,7 +1583,7 @@
           <!-- DYNAMIC:services:start -->
           <div class="service-card">
             <div class="media">
-              <img src="AC.jpg" alt="Air conditioning and refrigeration service" width="600" height="375" loading="lazy">
+              <img src="/assets/AC.jpg" alt="Air conditioning and refrigeration service" width="600" height="375" loading="lazy">
             </div>
             <div class="body">
               <div class="num">01</div>
@@ -1599,7 +1599,7 @@
           </div>
           <div class="service-card">
             <div class="media">
-              <img src="IndustrialEngineering.jpg" alt="Industrial engineering and maintenance" width="600" height="375" loading="lazy">
+              <img src="/assets/IndustrialEngineering.jpg" alt="Industrial engineering and maintenance" width="600" height="375" loading="lazy">
             </div>
             <div class="body">
               <div class="num">02</div>
@@ -1615,7 +1615,7 @@
           </div>
           <div class="service-card">
             <div class="media">
-              <img src="motorcycle.jpg" alt="Motorcycle and vehicle repair workshop" width="600" height="375" loading="lazy">
+              <img src="/assets/motorcycle.jpg" alt="Motorcycle and vehicle repair workshop" width="600" height="375" loading="lazy">
             </div>
             <div class="body">
               <div class="num">03</div>
@@ -1631,7 +1631,7 @@
           </div>
           <div class="service-card">
             <div class="media">
-              <img src="tour.jpg" alt="Transport and fleet services" width="600" height="375" loading="lazy">
+              <img src="/assets/tour.jpg" alt="Transport and fleet services" width="600" height="375" loading="lazy">
             </div>
             <div class="body">
               <div class="num">04</div>
@@ -1724,7 +1724,7 @@
           </a>
           <a href="doc.html#recommendations" class="project-card">
             <div class="thumb">
-              <img src="sonia.jpg" alt="Sonia Holdings vehicle delivery" width="600" height="450" loading="lazy">
+              <img src="/assets/sonia.jpg" alt="Sonia Holdings vehicle delivery" width="600" height="450" loading="lazy">
             </div>
             <div class="overlay">
               <span class="tag">Client: Sonia Holdings</span>
@@ -1734,7 +1734,7 @@
           </a>
           <a href="doc.html" class="project-card">
             <div class="thumb">
-              <img src="recommendations.jpg" alt="Registration and recommendation letters" width="600" height="450" loading="lazy">
+              <img src="/assets/recommendations.jpg" alt="Registration and recommendation letters" width="600" height="450" loading="lazy">
             </div>
             <div class="overlay">
               <span class="tag">Registration and Endorsements</span>
@@ -1778,17 +1778,17 @@
         <div class="credentials-grid">
           <!-- DYNAMIC:credentials:start -->
           <a href="doc.html" class="credential-thumb">
-            <img src="certificate.jpg" alt="Certificate of Incorporation" width="300" height="225" loading="lazy">
+            <img src="/assets/certificate.jpg" alt="Certificate of Incorporation" width="300" height="225" loading="lazy">
             <span>Certificate of Incorporation</span>
             <span class="soon">Full document on doc.html</span>
           </a>
           <a href="doc.html" class="credential-thumb">
-            <img src="tin.jpg" alt="TIN Certificate" width="300" height="225" loading="lazy">
+            <img src="/assets/tin.jpg" alt="TIN Certificate" width="300" height="225" loading="lazy">
             <span>TIN Certificate</span>
             <span class="soon">Full document on doc.html</span>
           </a>
           <a href="doc.html" class="credential-thumb">
-            <img src="vat.jpg" alt="VAT Registration" width="300" height="225" loading="lazy">
+            <img src="/assets/vat.jpg" alt="VAT Registration" width="300" height="225" loading="lazy">
             <span>VAT Registration</span>
             <span class="soon">Full document on doc.html</span>
           </a>
@@ -1888,7 +1888,7 @@
     <div class="wrap">
       <div>
         <div class="brand">
-          <img src="logo.png" alt="Cold Snap Engineering logo" width="44" height="44">
+          <img src="/assets/logo.png" alt="Cold Snap Engineering logo" width="44" height="44">
         </div>
         <p style="margin-top:12px;">Engineering solutions you can trust. Keeping you cool and moving, always.</p>
       </div>
@@ -2084,7 +2084,7 @@
 
       Promise.race([
         Promise.all([
-          ...['gear.svg', 'reach.svg', 'snow.svg'].map(loadImage),
+          ...['/assets/gear.svg', '/assets/reach.svg', '/assets/snow.svg'].map(loadImage),
           (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve()
         ]),
         new Promise(resolve => setTimeout(resolve, MAX_WAIT_MS))
@@ -2268,4 +2268,4 @@
     })();
   </script>
 </body>
-  </html>
+          </html>
