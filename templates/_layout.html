@@ -3,27 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{page.title}}</title>
-  <meta name="description" content="{{page.description}}">
-  <meta name="robots" content="{{#if page.noindex}}noindex, nofollow{{else}}index, follow, max-image-preview:large{{/if}}">
+  <title>Cold Snap Engineering Services | HVAC &amp; Industrial Engineering</title>
+  <meta name="description" content="Cold Snap Engineering Services provides reliable refrigeration, HVAC, and industrial engineering solutions.">
+  <meta name="keywords" content="Cold Snap Engineering Services, HVAC, refrigeration, industrial engineering, maintenance, repairs">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0A1E43">
-  <link rel="canonical" href="{{page.canonical}}">
+  <link rel="canonical" href="https://coldsnapengineering.com/">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{site.business_name}}">
-  <meta property="og:title" content="{{page.title}}">
-  <meta property="og:description" content="{{page.description}}">
-  <meta property="og:url" content="{{page.canonical}}">
-  {{#if page.og_image}}
-  <meta property="og:image" content="{{img page.og_image 1200}}">
-  {{/if}}
+  <meta property="og:site_name" content="Cold Snap Engineering Services">
+  <meta property="og:title" content="Cold Snap Engineering Services | HVAC &amp; Industrial Engineering">
+  <meta property="og:description" content="Cold Snap Engineering Services provides reliable refrigeration, HVAC, and industrial engineering solutions.">
+  <meta property="og:url" content="https://coldsnapengineering.com/">
+  <meta property="og:image" content="https://coldsnapengineering.com/assets/og.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{page.title}}">
-  <meta name="twitter:description" content="{{page.description}}">
-  {{#if page.og_image}}
-  <meta name="twitter:image" content="{{img page.og_image 1200}}">
-  {{/if}}
+  <meta name="twitter:title" content="Cold Snap Engineering Services | HVAC &amp; Industrial Engineering">
+  <meta name="twitter:description" content="Cold Snap Engineering Services provides reliable refrigeration, HVAC, and industrial engineering solutions.">
+  <meta name="twitter:image" content="https://coldsnapengineering.com/assets/og.png">
 
   <link rel="icon" href="/assets/logo.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -422,10 +419,6 @@
     }
   </style>
 
-  {{#each jsonld}}
-  <script type="application/ld+json">{{json this}}</script>
-  {{/each}}
-
   <script>
     if (!sessionStorage.getItem('coldSnapIntroDone')) {
       document.documentElement.classList.remove('no-intro');
@@ -435,8 +428,6 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  {{#ifeq request.path "/"}}
-  <!-- Intro overlay only on the home page -->
   <div id="intro" aria-hidden="true">
     <div id="stage">
       <svg id="s" viewBox="0 0 1024 1024" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round">
@@ -469,7 +460,6 @@
     </div>
     <button id="skip" type="button">Skip</button>
   </div>
-  {{/ifeq}}
 
   {{> header}}
 
