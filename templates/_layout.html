@@ -33,10 +33,397 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/site.css?v={{asset_version}}">
+  <style>
+    /* ---------- Fonts ---------- */
+    @font-face {
+      font-family: 'ColdSnap';
+      src: url('/assets/fonts/coldsnap.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ---------- Variables ---------- */
+    :root {
+      --navy: #0A1E43;
+      --blue: #72A0D7;
+      --white: #FFFFFF;
+      --tint: #F4F7FB;
+      --ink: #1a1f2e;
+      --muted: #5A6577;
+      --line: #DCE2EC;
+      --maxw: 1200px;
+      --pad: clamp(20px, 5vw, 48px);
+      --radius: 0;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-heading: 'ColdSnap', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ---------- Reset ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.drawer-open { overflow: hidden; }
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: normal;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    h1 span, h2 span { color: var(--blue); }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { color: var(--blue); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .skip-link {
+      position: absolute; top: -100%; left: 8px; z-index: 10000;
+      background: var(--navy); color: #fff; padding: 12px 20px;
+      font-size: 14px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; border-radius: 0;
+    }
+    .skip-link:focus { top: 8px; }
+
+    /* ---------- Intro (critical rules only; the rest is in home.html) ---------- */
+    .no-intro #intro { display: none; }
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 9999;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      font-family: var(--font-body);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      position: relative;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--blue); border-color: var(--blue); color: var(--navy); }
+
+    .btn.ghost {
+      background: transparent;
+      border: none;
+      color: var(--navy);
+      clip-path: none;
+      padding: 0;
+      min-height: 44px;
+    }
+    .btn.ghost .btn-ring {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(
+        0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px),
+        0 0, 0 0, 0 0, 0 0, 0 0, 0 0
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .btn.ghost .btn-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(
+        0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px),
+        1px 1px, 1px calc(100% - 1px), 12px calc(100% - 1px),
+        calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 12px,
+        calc(100% - 12px) 1px, 1px 1px
+      );
+      background: var(--navy);
+      z-index: 2;
+      transition: background 0.2s;
+    }
+    .btn.ghost .btn-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      background: transparent;
+      z-index: 1;
+      transition: background 0.2s;
+    }
+    .btn.ghost .btn-content {
+      position: relative;
+      z-index: 3;
+      padding: 12px 24px;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      transition: color 0.2s;
+    }
+    .btn.ghost:hover { background: transparent; }
+    .btn.ghost:hover .btn-ring::before { background: var(--navy); }
+    .btn.ghost:hover .btn-ring::after { background: var(--navy); }
+    .btn.ghost:hover .btn-content { color: #FFFFFF; }
+
+    .btn.ghost.light { color: #FFFFFF; }
+    .btn.ghost.light .btn-ring::before { background: #FFFFFF; }
+    .btn.ghost.light .btn-ring::after { background: transparent; }
+    .btn.ghost.light .btn-content { color: #FFFFFF; }
+    .btn.ghost.light:hover .btn-ring::before { background: var(--blue); }
+    .btn.ghost.light:hover .btn-ring::after { background: var(--blue); }
+    .btn.ghost.light:hover .btn-content { color: var(--navy); }
+
+    /* ---------- Header ---------- */
+    header.site {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(114, 160, 215, 0.25);
+    }
+    header.site .inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 12px var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 0;
+      padding: 0;
+      transition: border-color 0.2s;
+    }
+    .menu-toggle:hover { border-color: var(--blue); }
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 38px; width: auto; }
+    .brand .logo-text {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    nav.primary { display: flex; gap: 22px; align-items: center; }
+    nav.primary a {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-weight: 600;
+      color: #B8C5D6;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    nav.primary a:hover { color: #fff; }
+
+    /* ---------- Side Panel ---------- */
+    .panel-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 30, 67, 0.65);
+      z-index: 240;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .panel-backdrop.open { opacity: 1; visibility: visible; }
+
+    aside.side-panel {
+      position: fixed;
+      top: 0; right: 0;
+      width: min(86vw, 380px);
+      height: 100vh;
+      height: 100dvh;
+      background: var(--navy);
+      color: #fff;
+      z-index: 250;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      box-shadow: -12px 0 36px rgba(10, 30, 67, 0.35);
+      overflow-y: auto;
+    }
+    aside.side-panel.open { transform: translateX(0); }
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(114, 160, 215, 0.25);
+      margin-bottom: 12px;
+    }
+    .panel-brand { display: flex; align-items: center; gap: 10px; }
+    .panel-brand img { height: 34px; width: auto; }
+    .panel-brand span {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .panel-close {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 0;
+      color: #fff;
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .panel-close:hover { background: var(--blue); border-color: var(--blue); color: var(--navy); }
+    .panel-links { display: flex; flex-direction: column; gap: 2px; margin: 24px 0 auto; }
+    .panel-links a {
+      color: #E2E8F0;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 14px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: color 0.2s, padding-left 0.2s;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .panel-links a:hover { color: var(--blue); padding-left: 8px; }
+    .panel-foot {
+      padding-top: 16px;
+      border-top: 1px solid rgba(114, 160, 215, 0.25);
+      font-size: 12px;
+      color: #B8C5D6;
+      line-height: 1.8;
+    }
+    .panel-foot a { color: var(--blue); }
+
+    /* ---------- Shared section layout ---------- */
+    main { padding-top: 64px; }
+    section { padding: clamp(56px, 8vw, 110px) var(--pad); background: var(--white); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; }
+    .section-head { max-width: 700px; margin: 0 auto 52px; text-align: center; }
+    .section-head .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .section-head h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 14px; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* ---------- Footer ---------- */
+    footer.site {
+      background: var(--navy);
+      padding: 60px var(--pad) 30px;
+      border-top: 1px solid rgba(114, 160, 215, 0.15);
+    }
+    footer.site .wrap {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    footer.site h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--blue);
+      margin: 0 0 16px;
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+    footer.site p, footer.site li { color: #B8C5D6; font-size: 14px; }
+    footer.site li { margin-bottom: 8px; }
+    footer.site a { color: #B8C5D6; }
+    footer.site a:hover { color: #fff; }
+    footer.site .brand img { height: 44px; margin-bottom: 16px; }
+    footer.site .copyright {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding-top: 30px;
+      border-top: 1px solid rgba(114, 160, 215, 0.25);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #8fa0b8;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      nav.primary { display: none; }
+      footer.site .wrap { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .brand .logo-text { font-size: 15px; }
+      footer.site .wrap { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Reduced Motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 
   {{#each jsonld}}
-  <script type="application/ld+json">{{{json this}}}</script>
+  <script type="application/ld+json">{{json this}}</script>
   {{/each}}
 
   <script>
@@ -48,7 +435,7 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  {{#if page.isHome}}
+  {{#ifeq request.path "/"}}
   <!-- Intro overlay only on the home page -->
   <div id="intro" aria-hidden="true">
     <div id="stage">
@@ -82,7 +469,7 @@
     </div>
     <button id="skip" type="button">Skip</button>
   </div>
-  {{/if}}
+  {{/ifeq}}
 
   {{> header}}
 
@@ -92,6 +479,40 @@
 
   {{> footer}}
 
-  <script src="/assets/js/site.js?v={{asset_version}}" defer></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('sidePanel');
+      var backdrop = document.getElementById('panelBackdrop');
+      var closeBtn = document.getElementById('panelClose');
+      if (!toggle || !panel || !backdrop || !closeBtn) return;
+
+      function openPanel() {
+        panel.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.classList.add('drawer-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
+        closeBtn.focus();
+      }
+
+      function closePanel() {
+        panel.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.classList.remove('drawer-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('aria-hidden', 'true');
+        toggle.focus();
+      }
+
+      toggle.addEventListener('click', openPanel);
+      closeBtn.addEventListener('click', closePanel);
+      backdrop.addEventListener('click', closePanel);
+      panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closePanel); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+      });
+    })();
+  </script>
 </body>
 </html>
