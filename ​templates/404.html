@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" class="no-intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page not found | {{site.business_name}}</title>
+  <meta name="description" content="The page you were looking for could not be found.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A1E43">
+  <link rel="icon" href="/assets/img/logo.png" sizes="48x48">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{asset_version}}">
+
+  <style>
+    .nf {
+      position: relative;
+      min-height: 100vh;
+      background: var(--white, #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px 40px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .nf-inner {
+      max-width: 720px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .nf-code {
+      font-family: var(--font-heading, 'ColdSnap', sans-serif);
+      font-size: clamp(80px, 18vw, 180px);
+      line-height: 1;
+      color: var(--navy, #0A1E43);
+      letter-spacing: 0.02em;
+      margin: 0 0 8px;
+    }
+    .nf-code span { color: var(--blue, #72A0D7); }
+    .nf-title {
+      font-family: var(--font-heading, 'ColdSnap', sans-serif);
+      font-size: clamp(22px, 4vw, 34px);
+      color: var(--navy, #0A1E43);
+      margin: 0 0 14px;
+    }
+    .nf-text {
+      color: var(--muted, #5A6577);
+      font-size: 16px;
+      margin: 0 auto 32px;
+      max-width: 520px;
+    }
+    .nf-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    /* ===== Gravity button ===== */
+    .nf-gravity {
+      position: relative;
+      display: inline-block;
+    }
+    .nf-gravity .btn-fall {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 14px 30px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      background: var(--navy, #0A1E43);
+      border: 1px solid var(--navy, #0A1E43);
+      text-decoration: none;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      will-change: transform;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 0 rgba(10, 30, 67, 0.15);
+      user-select: none;
+    }
+    .nf-gravity .btn-fall:hover {
+      background: var(--blue, #72A0D7);
+      border-color: var(--blue, #72A0D7);
+      color: var(--navy, #0A1E43);
+    }
+    .nf-gravity.falling .btn-fall {
+      transition: box-shadow 0.15s;
+      box-shadow: 0 2px 0 rgba(10, 30, 67, 0.1);
+      pointer-events: none;
+    }
+
+    /* subtle hint text under button before gravity kicks in */
+    .nf-gravity-hint {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted, #5A6577);
+      margin-top: 10px;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .nf-gravity.falling + .nf-gravity-hint {
+      opacity: 0;
+    }
+
+    /* small static secondary links */
+    .nf-links {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .nf-links a {
+      color: var(--navy, #0A1E43);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .nf-links a:hover { color: var(--blue, #72A0D7); }
+
+    /* ground line */
+    .nf-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 60px;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent 0%, rgba(114, 160, 215, 0.08) 100%);
+      border-top: 1px dashed rgba(114, 160, 215, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nf-gravity .btn-fall { transition: background 0.2s, color 0.2s; }
+    }
+  </style>
+</head>
+<body>
+  {{> header}}
+
+  <main id="main" class="nf">
+    <div class="nf-inner">
+      <p class="nf-code">4<span>0</span>4</p>
+      <h1 class="nf-title">This page has drifted away</h1>
+      <p class="nf-text">The page you're looking for doesn't exist, may have been moved, or the link is broken. Let's get you back to solid ground.</p>
+
+      <div class="nf-actions">
+        <div class="nf-gravity" id="nfGravity">
+          <a href="/" class="btn-fall" id="nfFallBtn">Back to home</a>
+        </div>
+        <a href="/contact" class="nf-secondary" id="nfContact" style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy,#0A1E43);text-decoration:underline;text-underline-offset:3px;">Contact us</a>
+      </div>
+      <p class="nf-gravity-hint" id="nfHint">This button obeys gravity</p>
+
+      <div class="nf-links">
+        <a href="/services">Services</a>
+        <a href="/projects">Projects</a>
+        <a href="/faqs">FAQ</a>
+      </div>
+    </div>
+    <div class="nf-ground" aria-hidden="true"></div>
+  </main>
+
+  {{> footer}}
+
+  <script src="/assets/js/site.js?v={{asset_version}}" defer></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById('nfGravity');
+      const btn = document.getElementById('nfFallBtn');
+      if (!wrap || !btn) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+
+      let dropped = false;
+      let animating = false;
+
+      // Called when the page becomes visible (loaded or tab regains focus)
+      function dropOnce() {
+        if (dropped || animating) return;
+        dropped = true;
+        animating = true;
+        wrap.classList.add('falling');
+
+        // Measure the distance to the bottom of the viewport
+        const rect = btn.getBoundingClientRect();
+        const viewportH = window.innerHeight;
+        const distance = Math.max(120, viewportH - rect.bottom + 60);
+
+        // Physics: y(t) = 0.5 * g * t^2
+        // Pick a duration that feels natural — ~1.1s for a full-screen fall
+        const duration = 1100;
+        const gravity = (2 * distance) / (duration * duration); // px / ms^2
+        const startTime = performance.now();
+        let lastTime = startTime;
+        let vy = 0;         // current vertical velocity (px/ms)
+        let y = 0;          // current position
+        let rotation = 0;   // current rotation in degrees
+        const baseRot = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 10);
+        const angularAccel = baseRot / duration; // degrees per ms
+        let vr = 0;         // current angular velocity
+
+        function frame(now) {
+          const dt = now - lastTime;
+          lastTime = now;
+
+          // vertical integration
+          vy += gravity * dt;
+          y += vy * dt;
+
+          // angular integration
+          vr += angularAccel * dt;
+          rotation += vr * dt;
+
+          btn.style.transform =
+            'translate3d(0,' + y.toFixed(2) + 'px,0) rotate(' + rotation.toFixed(2) + 'deg)';
+
+          if (now - startTime < duration) {
+            requestAnimationFrame(frame);
+          } else {
+            // land — bounce once gently
+            vy = -vy * 0.28;
+            vr = -vr * 0.35;
+            let bounceStart = now;
+            const bounceDuration = 320;
+
+            function bounce(t) {
+              const bdt = t - bounceStart;
+              const p = Math.min(1, bdt / bounceDuration);
+              const offset = vy * (bounceDuration / 2) * Math.sin(p * Math.PI);
+              btn.style.transform =
+                'translate3d(0,' + (y + offset).toFixed(2) + 'px,0) rotate(' + rotation.toFixed(2) + 'deg)';
+              if (p < 1) requestAnimationFrame(bounce);
+              else {
+                // settle flat on the ground
+                btn.style.transform =
+                  'translate3d(0,' + y.toFixed(2) + 'px,0) rotate(' + (rotation + 8).toFixed(2) + 'deg)';
+                animating = false;
+              }
+            }
+            requestAnimationFrame(bounce);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      // The button should only fall when the page actually becomes visible.
+      // Also, because the 404 might load while the intro animation is still running
+      // (or behind another tab), we listen for visibility.
+      if (document.visibilityState === 'visible') {
+        // wait a tiny moment so the page is fully painted before physics begins
+        setTimeout(dropOnce, 350);
+      } else {
+        document.addEventListener('visibilitychange', function handler() {
+          if (document.visibilityState === 'visible') {
+            document.removeEventListener('visibilitychange', handler);
+            setTimeout(dropOnce, 200);
+          }
+        });
+      }
+
+      // Clicking the falling button still works — the anchor is intact.
+      // If the user clicks while animating, we let the browser navigate normally.
+    })();
+  </script>
+</body>
+</html>
