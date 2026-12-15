@@ -65,6 +65,7 @@
     text-shadow: 0 2px 24px rgba(0,0,0,0.5);
   }
   .hero-content h1 span { color: var(--blue); }
+  .hero-content h1 .hero-navy { color: var(--navy); text-shadow: none; }
   .hero-content p.lede {
     font-size: clamp(15px, 1.9vw, 18px);
     color: #E2E8F0;
@@ -901,7 +902,7 @@
   </div>
 
   <div class="hero-content">
-    <h1>Engineering, Refrigeration and Fleet Services in Kampala, Uganda</h1>
+    <h1><span class="hero-navy">Engineering, Refrigeration</span> &amp; Fleet Services in Kampala, Uganda</h1>
     <p class="lede">Cold Snap Engineering Services Limited delivers reliable engineering solutions for homes, businesses, and industry across Uganda.</p>
     <p class="hero-kicker" id="heroKicker">Refrigeration and Air Conditioning</p>
     <div class="actions">
@@ -1067,7 +1068,7 @@
       <p>Verified client work, logistics deliveries, and official registration and recommendation records.</p>
     </div>
     <div class="grid-projects">
-      {{#each projects_latest}}
+      {{#each projects_all}}
       <a href="{{this.url}}" class="project-card">
         {{#if this.image}}
         <div class="thumb">
@@ -1082,10 +1083,6 @@
       {{else}}
       <p class="empty-note">Projects coming soon</p>
       {{/each}}
-    </div>
-
-    <div class="section-cta">
-      <a href="/projects" class="btn">View all projects</a>
     </div>
 
     {{#if endorsements}}
