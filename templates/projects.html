@@ -1,0 +1,568 @@
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .pj-section {
+    background: var(--tint);
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .pj-head {
+    margin-bottom: 2.25rem;
+  }
+
+  .pj-head h1 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    margin: 0 0 0.65rem;
+  }
+
+  .pj-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .pj-layout.has-detail {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 960px) {
+    .pj-layout.has-detail {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: 2rem;
+    }
+  }
+
+  .pj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .pj-card-shell {
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .pj-card-shell:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .pj-card-shell.is-selected {
+    background: var(--navy);
+  }
+
+  .pj-card {
+    background: var(--white);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  }
+
+  .pj-card-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  .pj-card-btn:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+  }
+
+  .pj-thumb {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    background: var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pj-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .pj-card-btn:hover .pj-thumb img {
+    transform: scale(1.04);
+  }
+
+  .pj-card-body {
+    padding: 1.15rem 1.25rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.5rem;
+  }
+
+  .pj-card-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .pj-card-title {
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  .pj-card-summary {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .pj-card-action {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pj-detail-shell {
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .pj-detail {
+    background: var(--white);
+    padding: 1.5rem 1.25rem 1.75rem;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  }
+
+  @media (min-width: 600px) {
+    .pj-detail {
+      padding: 2rem 1.75rem;
+    }
+  }
+
+  .pj-detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pj-detail-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .pj-close-btn {
+    min-height: 44px;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--tint);
+    color: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pj-close-btn:hover,
+  .pj-close-btn:focus-visible {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  .pj-detail-hero {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background: var(--navy);
+    border: 1px solid var(--line);
+    margin-bottom: 1.25rem;
+  }
+
+  .pj-detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pj-detail-title {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin: 0 0 0.85rem;
+    outline: none;
+  }
+
+  .pj-meta-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    background: var(--tint);
+    border-left: 3px solid var(--blue);
+  }
+
+  @media (min-width: 600px) {
+    .pj-meta-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pj-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .pj-meta-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pj-meta-value {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--navy);
+    word-break: break-word;
+  }
+
+  .pj-detail-copy {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .pj-detail-copy p {
+    margin: 0 0 0.9rem;
+  }
+
+  .pj-detail-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pj-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pj-detail .btn {
+    min-height: 44px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .pj-empty {
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+</style>
+
+<section class="pj-section" aria-label="Projects">
+  <div class="wrap">
+    <div class="section-head pj-head">
+      <span class="eyebrow">Verified work</span>
+      <h1>Our <span>Projects</span></h1>
+      <p>Select any project to view full scope, location, timeline, and delivery details.</p>
+    </div>
+
+    {{#if projects_all}}
+    <div class="pj-layout" id="pj-layout">
+      <!-- Project Cards Grid -->
+      <div class="pj-grid" id="pj-grid">
+        {{#each projects_all}}
+        <article class="pj-card-shell" data-pj-shell="{{this.slug}}">
+          <div class="pj-card">
+            <button
+              type="button"
+              class="pj-card-btn"
+              data-pj-slug="{{this.slug}}"
+              aria-expanded="false"
+              aria-controls="pj-detail-panel"
+            >
+              {{#if this.image}}
+              <div class="pj-thumb">
+                <img
+                  src="{{img this.image.public_id 800}}"
+                  srcset="{{srcset this.image.public_id}}"
+                  alt="{{this.image.alt}}"
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                >
+              </div>
+              {{/if}}
+              <div class="pj-card-body">
+                <span class="pj-card-tag"><i class="fa-solid fa-wrench fa-ico" aria-hidden="true"></i>Project</span>
+                <h2 class="pj-card-title">{{this.heading}}</h2>
+                <p class="pj-card-summary">{{excerpt this.description 115}}</p>
+                <span class="pj-card-action">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
+            </button>
+          </div>
+        </article>
+        {{/each}}
+      </div>
+
+      <!-- Structured Detail Drawer / Panel -->
+      <div class="pj-detail-shell" id="pj-detail-shell" hidden>
+        <aside
+          class="pj-detail"
+          id="pj-detail-panel"
+          aria-label="Project details"
+        >
+          <div class="pj-detail-top">
+            <span class="pj-detail-kicker"><i class="fa-solid fa-clipboard-check fa-ico" aria-hidden="true"></i>Project Breakdown</span>
+            <button type="button" class="pj-close-btn" id="pj-close-btn">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>Close
+            </button>
+          </div>
+
+          <div class="pj-detail-hero" id="pj-detail-hero" hidden>
+            <img id="pj-detail-img" src="" alt="">
+          </div>
+
+          <h2 class="pj-detail-title" id="pj-detail-title" tabindex="-1"></h2>
+
+          <div class="pj-meta-list" id="pj-detail-meta">
+            <div class="pj-meta-item" id="pj-meta-client-wrap" hidden>
+              <span class="pj-meta-label">Client</span>
+              <span class="pj-meta-value" id="pj-meta-client"></span>
+            </div>
+            <div class="pj-meta-item" id="pj-meta-location-wrap" hidden>
+              <span class="pj-meta-label">Location</span>
+              <span class="pj-meta-value" id="pj-meta-location"></span>
+            </div>
+            <div class="pj-meta-item" id="pj-meta-period-wrap" hidden>
+              <span class="pj-meta-label">Period</span>
+              <span class="pj-meta-value" id="pj-meta-period"></span>
+            </div>
+            <div class="pj-meta-item" id="pj-meta-evidence-wrap" hidden>
+              <span class="pj-meta-label">Reference / Evidence</span>
+              <span class="pj-meta-value" id="pj-meta-evidence"></span>
+            </div>
+          </div>
+
+          <div class="pj-detail-copy" id="pj-detail-desc"></div>
+
+          <div class="pj-detail-actions">
+            <a href="/contact" class="btn" id="pj-quote-link">
+              <i class="fa-solid fa-file-lines fa-ico" aria-hidden="true"></i>Request similar work
+            </a>
+            {{#if site.whatsapp_link}}
+            <a href="{{site.whatsapp_link}}" class="btn ghost" style="position:relative;" target="_blank" rel="noopener">
+              <span class="btn-ring"></span>
+              <span class="btn-content"><i class="fa-brands fa-whatsapp fa-ico" aria-hidden="true"></i>WhatsApp</span>
+            </a>
+            {{/if}}
+          </div>
+        </aside>
+      </div>
+    </div>
+    {{else}}
+    <div class="pj-empty">
+      <p>Projects coming soon.</p>
+    </div>
+    {{/if}}
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  var PROJECTS_DATA = {{json projects_all}};
+  var layoutEl = document.getElementById("pj-layout");
+  var detailShell = document.getElementById("pj-detail-shell");
+  var detailHero = document.getElementById("pj-detail-hero");
+  var detailImg = document.getElementById("pj-detail-img");
+  var detailTitle = document.getElementById("pj-detail-title");
+  var detailDesc = document.getElementById("pj-detail-desc");
+  var closeBtn = document.getElementById("pj-close-btn");
+
+  var clientWrap = document.getElementById("pj-meta-client-wrap");
+  var clientVal = document.getElementById("pj-meta-client");
+  var locWrap = document.getElementById("pj-meta-location-wrap");
+  var locVal = document.getElementById("pj-meta-location");
+  var periodWrap = document.getElementById("pj-meta-period-wrap");
+  var periodVal = document.getElementById("pj-meta-period");
+  var evWrap = document.getElementById("pj-meta-evidence-wrap");
+  var evVal = document.getElementById("pj-meta-evidence");
+
+  if (!layoutEl || !detailShell || !Array.isArray(PROJECTS_DATA)) return;
+
+  var bySlug = {};
+  for (var i = 0; i < PROJECTS_DATA.length; i++) {
+    if (PROJECTS_DATA[i] && PROJECTS_DATA[i].slug) {
+      bySlug[String(PROJECTS_DATA[i].slug)] = PROJECTS_DATA[i];
+    }
+  }
+
+  var cardBtns = document.querySelectorAll(".pj-card-btn");
+  var cardShells = document.querySelectorAll(".pj-card-shell");
+  var lastTriggerBtn = null;
+  var activeSlug = null;
+
+  function setMetaItem(wrapEl, valEl, text) {
+    if (!wrapEl || !valEl) return;
+    if (text) {
+      valEl.textContent = text;
+      wrapEl.hidden = false;
+    } else {
+      valEl.textContent = "";
+      wrapEl.hidden = true;
+    }
+  }
+
+  function renderParagraphs(container, rawText) {
+    container.innerHTML = "";
+    var str = rawText ? String(rawText) : "";
+    var parts = str.split(/\n\s*\n/);
+    for (var i = 0; i < parts.length; i++) {
+      var line = parts[i].trim();
+      if (!line) continue;
+      var p = document.createElement("p");
+      p.textContent = line;
+      container.appendChild(p);
+    }
+  }
+
+  function buildImgUrl(publicId, width) {
+    if (!publicId) return "";
+    if (/^https?:\/\//i.test(publicId)) return publicId;
+    var cleanId = String(publicId).replace(/^\/+/, "");
+    return "https://res.cloudinary.com/dopuutcka/image/upload/f_auto,q_auto,w_" + String(width) + "/" + cleanId;
+  }
+
+  function openProject(slug, triggerBtn, shouldFocus) {
+    var item = bySlug[slug];
+    if (!item) return;
+
+    activeSlug = slug;
+    lastTriggerBtn = triggerBtn || null;
+
+    for (var i = 0; i < cardShells.length; i++) {
+      cardShells[i].classList.toggle("is-selected", cardShells[i].getAttribute("data-pj-shell") === slug);
+    }
+    for (var j = 0; j < cardBtns.length; j++) {
+      var isMatch = cardBtns[j].getAttribute("data-pj-slug") === slug;
+      cardBtns[j].setAttribute("aria-expanded", isMatch ? "true" : "false");
+    }
+
+    detailTitle.textContent = item.heading ? String(item.heading) : "Project";
+
+    if (item.image && item.image.public_id) {
+      detailImg.src = buildImgUrl(item.image.public_id, 1000);
+      detailImg.alt = item.image.alt ? String(item.image.alt) : (item.heading ? String(item.heading) : "Project image");
+      detailHero.hidden = false;
+    } else {
+      detailImg.src = "";
+      detailImg.alt = "";
+      detailHero.hidden = true;
+    }
+
+    setMetaItem(clientWrap, clientVal, item.client ? String(item.client) : "");
+    setMetaItem(locWrap, locVal, item.location ? String(item.location) : "");
+    setMetaItem(periodWrap, periodVal, item.period ? String(item.period) : "");
+    setMetaItem(evWrap, evVal, item.evidence ? String(item.evidence) : "");
+
+    renderParagraphs(detailDesc, item.description || "");
+
+    layoutEl.classList.add("has-detail");
+    detailShell.hidden = false;
+
+    if (shouldFocus && detailTitle) {
+      detailTitle.focus();
+      detailShell.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function closeProject(returnFocus) {
+    activeSlug = null;
+    detailShell.hidden = true;
+    layoutEl.classList.remove("has-detail");
+
+    for (var i = 0; i < cardShells.length; i++) {
+      cardShells[i].classList.remove("is-selected");
+    }
+    for (var j = 0; j < cardBtns.length; j++) {
+      cardBtns[j].setAttribute("aria-expanded", "false");
+    }
+
+    if (returnFocus && lastTriggerBtn) {
+      lastTriggerBtn.focus();
+    }
+    lastTriggerBtn = null;
+  }
+
+  for (var b = 0; b < cardBtns.length; b++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var slug = btn.getAttribute("data-pj-slug");
+        if (activeSlug === slug && !detailShell.hidden) {
+          closeProject(false);
+        } else {
+          openProject(slug, btn, true);
+        }
+      });
+    })(cardBtns[b]);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
+      closeProject(true);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !detailShell.hidden) {
+      e.preventDefault();
+      closeProject(true);
+    }
+  });
+})();
+</script>
+<!-- END OF PAGE -->
