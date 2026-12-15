@@ -1,3 +1,4 @@
+
 [
   {
     "path": "/",
@@ -115,13 +116,14 @@
     "template": "privacy",
     "layout": "_layout",
     "data": ["settings"],
-    "title": "Privacy | {{site.business_name}}",
-    "description": "Privacy policy for Cold Snap Engineering Services Limited.",
+    "title": "Privacy Policy and Terms | {{site.business_name}}",
+    "description": "Privacy policy and terms of use for Cold Snap Engineering Services Limited.",
     "breadcrumbs": [
       { "name": "Home", "path": "/" },
-      { "name": "Privacy", "path": "/privacy" }
+      { "name": "Privacy and Terms", "path": "/privacy" }
     ],
-    "jsonld": ["organization", "breadcrumb"]
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
   },
   {
     "path": "/account",
