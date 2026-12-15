@@ -243,6 +243,59 @@
     height: 100%;
     object-fit: cover;
   }
+  .svc-slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .svc-slider-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .svc-slider-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .svc-slider-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+  }
+  .svc-slider-dot {
+    background: transparent;
+    border: 0;
+    padding: 17px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svc-slider-dot::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--navy);
+    background: transparent;
+    display: block;
+    transition: background 0.2s;
+  }
+  .svc-slider-dot.is-active::before {
+    background: var(--navy);
+  }
   .service-card .body {
     padding: 24px 24px 28px;
     display: flex;
@@ -1002,10 +1055,29 @@
     <div class="services-grid">
       {{#each home_services}}
       <div class="service-card">
-        {{#if this.image}}
-        <div class="media">
-          <img src="{{img this.image.public_id 800}}" srcset="{{srcset this.image.public_id}}" alt="{{this.image.alt}}" width="600" height="375" loading="lazy">
+        {{#if this.images}}
+        <div class="svc-slider-track">
+          {{#each this.images}}
+          <div class="svc-slider-slide">
+            {{#if @first}}
+            <img src="{{img this.public_id 800}}" srcset="{{srcset this.public_id}}" alt="{{or this.alt ../this.heading}}" width="600" height="375">
+            {{else}}
+            <img src="{{img this.public_id 800}}" srcset="{{srcset this.public_id}}" alt="{{or this.alt ../this.heading}}" width="600" height="375" loading="lazy">
+            {{/if}}
+          </div>
+          {{/each}}
         </div>
+        {{#if this.images.1}}
+        <div class="svc-slider-dots">
+          {{#each this.images}}
+          {{#if @first}}
+          <button type="button" class="svc-slider-dot is-active" aria-label="Show image {{this.number}}"></button>
+          {{else}}
+          <button type="button" class="svc-slider-dot" aria-label="Show image {{this.number}}"></button>
+          {{/if}}
+          {{/each}}
+        </div>
+        {{/if}}
         {{/if}}
         <div class="body">
           <div class="num">0{{number}}</div>
@@ -1569,4 +1641,31 @@
     loadMap(selectedLocation);
   }
 })();
-</script>
+
+// ===== Services Card Image Slider =====
+(function () {
+  var cards = document.querySelectorAll('.service-card');
+  cards.forEach(function (card) {
+    var track = card.querySelector('.svc-slider-track');
+    var dots = card.querySelectorAll('.svc-slider-dot');
+    if (!track || !dots.length) return;
+
+    track.addEventListener('scroll', function () {
+      if (!track.clientWidth) return;
+      var index = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === index);
+      });
+    }, { passive: true });
+
+    dots.forEach(function (dot, index) {
+      dot.addEventListener('click', function () {
+        track.scrollTo({
+          left: index * track.clientWidth,
+          behavior: 'smooth'
+        });
+      });
+    });
+  });
+})();
+  </script>
