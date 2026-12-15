@@ -121,7 +121,7 @@
     "path": "/contact",
     "template": "contact",
     "layout": "_layout",
-    "data": ["settings", "contact_service"],
+    "data": ["settings", "services_tree", "contact_service"],
     "title": "Contact | {{site.business_name}}",
     "description": "Get in touch with Cold Snap Engineering Services Limited.",
     "breadcrumbs": [
@@ -135,7 +135,7 @@
     "path": "/quote",
     "template": "quote",
     "layout": "_layout",
-    "data": ["settings", "contact_service"],
+    "data": ["settings", "services_tree", "contact_service"],
     "title": "Request a Quote | {{site.business_name}}",
     "description": "Request a quote from Cold Snap Engineering Services Limited.",
     "noindex": true,
