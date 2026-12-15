@@ -3,43 +3,12 @@
     "path": "/",
     "template": "home",
     "layout": "_layout",
-    "data": ["settings", "services_tree", "home_services", "projects_latest", "projects_all", "endorsements", "articles_latest", "faqs", "reviews", "clients"],
+    "data": ["settings", "home_services", "projects_latest", "projects_all", "endorsements", "articles_latest", "faqs"],
     "title": "Cold Snap Engineering | Refrigeration, AC, Fleet and Repairs in Kampala",
     "description": "Cold Snap Engineering Services Limited: refrigeration, air-conditioning, industrial engineering, vehicle and motorcycle repair, and transport and fleet services in Kampala, Uganda.",
     "og_image": "{{site.og_image}}",
     "jsonld": ["organization", "website"],
     "sitemap": { "static": true }
-  },
-  {
-    "path": "/about",
-    "template": "about",
-    "layout": "_layout",
-    "data": ["settings", "services_tree", "reviews", "clients"],
-    "title": "About | {{site.business_name}}",
-    "description": "{{site.tagline}}",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "About", "path": "/about" }
-    ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "static": true }
-  },
-  {
-    "path": "/services/:slug",
-    "template": "service",
-    "layout": "_layout",
-    "data": ["settings", "service", "related_services"],
-    "notFoundIfMissing": "service",
-    "title": "{{service.heading}} | {{site.business_name}}",
-    "description": "{{service.description}}",
-    "og_image": "{{service.image.public_id}}",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "Services", "path": "/#services" },
-      { "name": "{{service.heading}}", "path": "{{service.url}}" }
-    ],
-    "jsonld": ["organization", "service", "breadcrumb"],
-    "sitemap": { "list": "service_pages" }
   },
   {
     "path": "/projects/:slug",
@@ -69,8 +38,7 @@
       { "name": "Home", "path": "/" },
       { "name": "Articles", "path": "/articles" }
     ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "static": true }
+    "jsonld": ["organization", "breadcrumb"]
   },
   {
     "path": "/articles/:slug",
@@ -86,8 +54,7 @@
       { "name": "Articles", "path": "/articles" },
       { "name": "{{article.heading}}", "path": "{{article.url}}" }
     ],
-    "jsonld": ["organization", "article", "breadcrumb"],
-    "sitemap": { "list": "article_pages" }
+    "jsonld": ["organization", "article", "breadcrumb"]
   },
   {
     "path": "/faqs",
@@ -100,22 +67,7 @@
       { "name": "Home", "path": "/" },
       { "name": "FAQ", "path": "/faqs" }
     ],
-    "jsonld": ["organization", "faqpage", "breadcrumb"],
-    "sitemap": { "static": true }
-  },
-  {
-    "path": "/fleet",
-    "template": "fleet",
-    "layout": "_layout",
-    "data": ["settings", "services_tree"],
-    "title": "Fleet | {{site.business_name}}",
-    "description": "Rentals, deliveries, tours and corporate transport across Uganda.",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "Fleet", "path": "/fleet" }
-    ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "static": true }
+    "jsonld": ["organization", "faqpage", "breadcrumb"]
   },
   {
     "path": "/contact",
@@ -130,20 +82,6 @@
     ],
     "jsonld": ["organization", "breadcrumb"],
     "sitemap": { "static": true }
-  },
-  {
-    "path": "/quote",
-    "template": "quote",
-    "layout": "_layout",
-    "data": ["settings", "services_tree", "contact_service"],
-    "title": "Request a Quote | {{site.business_name}}",
-    "description": "Request a quote from Cold Snap Engineering Services Limited.",
-    "noindex": true,
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "Request a Quote", "path": "/quote" }
-    ],
-    "jsonld": ["organization", "breadcrumb"]
   },
   {
     "path": "/documents",
@@ -170,8 +108,7 @@
       { "name": "Home", "path": "/" },
       { "name": "Location", "path": "/location" }
     ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "static": true }
+    "jsonld": ["organization", "breadcrumb"]
   },
   {
     "path": "/privacy",
@@ -184,8 +121,7 @@
       { "name": "Home", "path": "/" },
       { "name": "Privacy", "path": "/privacy" }
     ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "static": true }
+    "jsonld": ["organization", "breadcrumb"]
   },
   {
     "path": "/account",
@@ -196,20 +132,5 @@
     "description": "Sign in to your Cold Snap Engineering account.",
     "noindex": true,
     "jsonld": ["organization"]
-  },
-  {
-    "path": "/page/:slug",
-    "template": "page",
-    "layout": "_layout",
-    "data": ["settings", "page"],
-    "notFoundIfMissing": "page",
-    "title": "{{page.heading}} | {{site.business_name}}",
-    "description": "{{page.description}}",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "{{page.heading}}", "path": "{{page.url}}" }
-    ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "list": "page_pages" }
   }
 ]
