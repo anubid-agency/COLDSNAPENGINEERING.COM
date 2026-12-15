@@ -65,7 +65,7 @@
     text-shadow: 0 2px 24px rgba(0,0,0,0.5);
   }
   .hero-content h1 span { color: var(--blue); }
-  .hero-content h1 .hero-navy { color: var(--navy); text-shadow: none; }
+  .hero-content h1 .hero-navy { color: #72A0D7; text-shadow: 0 2px 24px rgba(0,0,0,0.45); }
   .hero-content p.lede {
     font-size: clamp(15px, 1.9vw, 18px);
     color: #E2E8F0;
@@ -119,6 +119,26 @@
     to { opacity: 1; transform: none; }
   }
 
+  .fa-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .serve-ico {
+    font-size: 26px;
+    color: var(--blue);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .fleet-ico {
+    font-size: 20px;
+    color: var(--blue);
+    margin-bottom: 8px;
+    display: block;
+  }
+
   /* ---------- Trust Strip ---------- */
   .trust-strip {
     background: var(--blue);
@@ -141,13 +161,9 @@
     color: var(--navy);
     letter-spacing: 0.03em;
   }
-  .trust-strip .item::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--navy);
-    transform: rotate(45deg);
+  .trust-strip .item i {
+    color: var(--navy);
+    font-size: 14px;
     flex-shrink: 0;
   }
   .trust-strip .item a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
@@ -240,7 +256,7 @@
     line-height: 1;
     margin-bottom: 10px;
   }
-  .service-card h3 { font-size: 20px; margin: 0 0 12px; letter-spacing: 0.04em; }
+  .service-card h3 { font-size: 20px; margin: 0 0 12px; letter-spacing: 0.04em; color: var(--navy); }
   .service-card .desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
   .service-card .desc p { margin-bottom: 10px; }
   .service-card .desc p:last-child { margin-bottom: 0; }
@@ -906,10 +922,10 @@
     <p class="lede">Cold Snap Engineering Services Limited delivers reliable engineering solutions for homes, businesses, and industry across Uganda.</p>
     <p class="hero-kicker" id="heroKicker">Refrigeration and Air Conditioning</p>
     <div class="actions">
-      <a href="/contact" class="btn">Request a Quote</a>
+      <a href="/contact" class="btn"><i class="fa-solid fa-file-lines fa-ico" aria-hidden="true"></i>Request a Quote</a>
       <a href="#services" class="btn ghost light" style="position:relative;">
         <span class="btn-ring"></span>
-        <span class="btn-content">Our Services</span>
+        <span class="btn-content"><i class="fa-solid fa-gears fa-ico" aria-hidden="true"></i>Our Services</span>
       </a>
     </div>
   </div>
@@ -927,11 +943,11 @@
 <!-- TRUST STRIP -->
 <div class="trust-strip">
   <div class="wrap">
-    <div class="item">Incorporated 2023</div>
-    <div class="item">URSB registered</div>
-    <div class="item">URA and VAT registered</div>
-    <div class="item">Luzira and Mutungo</div>
-    <div class="item">Clients: Anfre Engineering, Scaff Enterprises, Sonia Holdings</div>
+    <div class="item"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Incorporated 2023</div>
+    <div class="item"><i class="fa-solid fa-certificate" aria-hidden="true"></i>URSB registered</div>
+    <div class="item"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>URA and VAT registered</div>
+    <div class="item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Luzira and Mutungo</div>
+    <div class="item"><i class="fa-solid fa-handshake" aria-hidden="true"></i>Clients: Anfre Engineering, Scaff Enterprises, Sonia Holdings</div>
   </div>
 </div>
 
@@ -949,11 +965,11 @@
       </div>
       <div class="about-meta">
         <div class="m">
-          <h4>Registration</h4>
+          <h4><i class="fa-solid fa-building-columns fa-ico" aria-hidden="true"></i>Registration</h4>
           <p>Incorporated 20 October 2023, registered with URSB and URA (VAT registered).</p>
         </div>
         <div class="m">
-          <h4>Offices</h4>
+          <h4><i class="fa-solid fa-map-location-dot fa-ico" aria-hidden="true"></i>Offices</h4>
           <p>Luzira (Old Portbell Road) and Mutungo, Kampala.</p>
         </div>
       </div>
@@ -965,10 +981,10 @@
         <p>Registered with URSB and URA (VAT registered). Backed by client recommendations including Anfre Engineering Ltd and Scaff Enterprises Ltd. Inspect our full documents or read common questions.</p>
       </div>
       <div class="credentials-actions">
-        <a href="/documents" class="btn">Registration and Letters</a>
+        <a href="/documents" class="btn"><i class="fa-solid fa-folder-open fa-ico" aria-hidden="true"></i>Registration and Letters</a>
         <a href="/faqs" class="btn ghost" style="position:relative;">
           <span class="btn-ring"></span>
-          <span class="btn-content">Read FAQ</span>
+          <span class="btn-content"><i class="fa-solid fa-circle-question fa-ico" aria-hidden="true"></i>Read FAQ</span>
         </a>
       </div>
     </div>
@@ -993,7 +1009,7 @@
         {{/if}}
         <div class="body">
           <div class="num">0{{number}}</div>
-          <h3><a href="{{this.url}}">{{this.heading}}</a></h3>
+          <h3>{{this.heading}}</h3>
           <div class="desc">{{paragraphs this.description}}</div>
           {{#ifeq this.slug "transport-fleet"}}
           <a href="/contact?service={{this.slug}}" class="link">Book fleet</a>
@@ -1018,18 +1034,22 @@
     </div>
     <div class="serve-grid">
       <div class="serve-item">
+        <i class="fa-solid fa-industry serve-ico" aria-hidden="true"></i>
         <h3>Industrial plants</h3>
         <p>Reliable engineering support for factories and production facilities.</p>
       </div>
       <div class="serve-item">
+        <i class="fa-solid fa-store serve-ico" aria-hidden="true"></i>
         <h3>Commercial businesses</h3>
         <p>HVAC, refrigeration, and maintenance for offices and retail.</p>
       </div>
       <div class="serve-item">
+        <i class="fa-solid fa-house serve-ico" aria-hidden="true"></i>
         <h3>Homes</h3>
         <p>Air conditioning, refrigeration, and vehicle services you can trust.</p>
       </div>
       <div class="serve-item">
+        <i class="fa-solid fa-truck-moving serve-ico" aria-hidden="true"></i>
         <h3>Corporate fleets</h3>
         <p>Transport and fleet solutions for company and institutional needs.</p>
       </div>
@@ -1046,15 +1066,15 @@
       <p>Well-maintained vehicles, professional drivers, safety and reliability guaranteed. Self-drive available.</p>
     </div>
     <div class="fleet-strip">
-      <div class="fleet-item">Sedans</div>
-      <div class="fleet-item">SUVs</div>
-      <div class="fleet-item">Pickups</div>
-      <div class="fleet-item">Coasters</div>
-      <div class="fleet-item">Trucks</div>
-      <div class="fleet-item">Vans</div>
+      <div class="fleet-item"><i class="fa-solid fa-car fleet-ico" aria-hidden="true"></i>Sedans</div>
+      <div class="fleet-item"><i class="fa-solid fa-car-side fleet-ico" aria-hidden="true"></i>SUVs</div>
+      <div class="fleet-item"><i class="fa-solid fa-truck-pickup fleet-ico" aria-hidden="true"></i>Pickups</div>
+      <div class="fleet-item"><i class="fa-solid fa-bus fleet-ico" aria-hidden="true"></i>Coasters</div>
+      <div class="fleet-item"><i class="fa-solid fa-truck fleet-ico" aria-hidden="true"></i>Trucks</div>
+      <div class="fleet-item"><i class="fa-solid fa-van-shuttle fleet-ico" aria-hidden="true"></i>Vans</div>
     </div>
     <div style="text-align:center;margin-top:32px;">
-      <a href="/contact" class="btn">Book fleet</a>
+      <a href="/contact" class="btn"><i class="fa-solid fa-car fa-ico" aria-hidden="true"></i>Book fleet</a>
     </div>
   </div>
 </section>
@@ -1090,7 +1110,7 @@
       {{#each endorsements}}
       <div class="endorse-card">
         <blockquote>{{this.description}}</blockquote>
-        <div class="attr">{{this.heading}}</div>
+        <div class="attr"><i class="fa-solid fa-quote-left fa-ico" aria-hidden="true"></i>{{this.heading}}</div>
         <a href="/documents">Read recommendation</a>
       </div>
       {{/each}}
@@ -1126,7 +1146,7 @@
     <div class="section-cta">
       <a href="/articles" class="btn ghost" style="position:relative;">
         <span class="btn-ring"></span>
-        <span class="btn-content">All articles</span>
+        <span class="btn-content"><i class="fa-solid fa-newspaper fa-ico" aria-hidden="true"></i>All articles</span>
       </a>
     </div>
   </div>
@@ -1144,17 +1164,17 @@
     <div class="credentials-grid">
       <a href="/documents" class="credential-thumb">
         <img src="/assets/certificate.jpg" alt="Certificate of Incorporation" width="300" height="225" loading="lazy">
-        <span>Certificate of Incorporation</span>
+        <span><i class="fa-solid fa-file-shield fa-ico" aria-hidden="true"></i>Certificate of Incorporation</span>
         <span class="soon">Full document on /documents</span>
       </a>
       <a href="/documents" class="credential-thumb">
         <img src="/assets/tin.jpg" alt="TIN Certificate" width="300" height="225" loading="lazy">
-        <span>TIN Certificate</span>
+        <span><i class="fa-solid fa-id-card fa-ico" aria-hidden="true"></i>TIN Certificate</span>
         <span class="soon">Full document on /documents</span>
       </a>
       <a href="/documents" class="credential-thumb">
         <img src="/assets/vat.jpg" alt="VAT Registration" width="300" height="225" loading="lazy">
-        <span>VAT Registration</span>
+        <span><i class="fa-solid fa-receipt fa-ico" aria-hidden="true"></i>VAT Registration</span>
         <span class="soon">Full document on /documents</span>
       </a>
     </div>
@@ -1171,12 +1191,12 @@
     </div>
     <div class="leaders">
       <div class="leader">
-        <div class="role">Managing Director</div>
+        <div class="role"><i class="fa-solid fa-user-tie fa-ico" aria-hidden="true"></i>Managing Director</div>
         <h3>Namisi Job</h3>
         <p>Leads the company's strategy, growth and client relationships.</p>
       </div>
       <div class="leader">
-        <div class="role">Strategy and Operations Director</div>
+        <div class="role"><i class="fa-solid fa-user-gear fa-ico" aria-hidden="true"></i>Strategy and Operations Director</div>
         <h3>Kigozi Shafik</h3>
         <p>Oversees operations, project delivery and the technical teams.</p>
       </div>
@@ -1193,8 +1213,8 @@
       <p>Visit our offices in Luzira or Mutungo, Kampala.</p>
     </div>
     <div class="map-tabs" role="tablist" aria-label="Office location">
-      <button class="map-tab active" role="tab" aria-selected="true" aria-controls="map-panel" id="tab-luzira" data-loc="0">Luzira</button>
-      <button class="map-tab" role="tab" aria-selected="false" aria-controls="map-panel" id="tab-mutungo" data-loc="1">Mutungo</button>
+      <button class="map-tab active" role="tab" aria-selected="true" aria-controls="map-panel" id="tab-luzira" data-loc="0"><i class="fa-solid fa-location-dot fa-ico" aria-hidden="true"></i>Luzira</button>
+      <button class="map-tab" role="tab" aria-selected="false" aria-controls="map-panel" id="tab-mutungo" data-loc="1"><i class="fa-solid fa-location-dot fa-ico" aria-hidden="true"></i>Mutungo</button>
     </div>
     <div id="map-panel" role="tabpanel">
       <div class="map-frame" id="mapFrame">
@@ -1205,23 +1225,23 @@
       <div class="map-details">
         <div class="map-address" id="mapAddress">{{site.address_luzira}}</div>
         <div class="map-actions">
-          <a href="https://www.google.com/maps/dir/?api=1&destination={{urlencode site.address_luzira}}" class="btn" id="mapDirections" target="_blank" rel="noopener">Get directions</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination={{urlencode site.address_luzira}}" class="btn" id="mapDirections" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right fa-ico" aria-hidden="true"></i>Get directions</a>
           {{#if site.phone_primary_tel}}
           <a href="{{site.phone_primary_tel}}" class="btn ghost" style="position:relative;">
             <span class="btn-ring"></span>
-            <span class="btn-content">Call {{site.phone_primary}}</span>
+            <span class="btn-content"><i class="fa-solid fa-phone fa-ico" aria-hidden="true"></i>Call {{site.phone_primary}}</span>
           </a>
           {{/if}}
           {{#if site.whatsapp_link}}
           <a href="{{site.whatsapp_link}}" class="btn ghost" style="position:relative;" target="_blank" rel="noopener">
             <span class="btn-ring"></span>
-            <span class="btn-content">WhatsApp</span>
+            <span class="btn-content"><i class="fa-brands fa-whatsapp fa-ico" aria-hidden="true"></i>WhatsApp</span>
           </a>
           {{/if}}
         </div>
       </div>
     </div>
-    <p style="margin-top:20px;"><a href="/location" style="color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:14px;">Full location page</a></p>
+    <p style="margin-top:20px;"><a href="/location" style="color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:14px;"><i class="fa-solid fa-map fa-ico" aria-hidden="true"></i>Full location page</a></p>
   </div>
 </section>
 
@@ -1237,17 +1257,17 @@
     <h2 id="cta-heading">Ready to work with us?</h2>
     <p>Tell us what you need — a repair, a quote, a fleet booking or a full project — and we'll get back to you with a clear plan.</p>
     <div class="actions">
-      <a href="/contact" class="btn">Request a Quote</a>
+      <a href="/contact" class="btn"><i class="fa-solid fa-file-lines fa-ico" aria-hidden="true"></i>Request a Quote</a>
       {{#if site.phone_primary_tel}}
       <a href="{{site.phone_primary_tel}}" class="btn ghost light" style="position:relative;">
         <span class="btn-ring"></span>
-        <span class="btn-content">Call {{site.phone_primary}}</span>
+        <span class="btn-content"><i class="fa-solid fa-phone fa-ico" aria-hidden="true"></i>Call {{site.phone_primary}}</span>
       </a>
       {{/if}}
       {{#if site.whatsapp_link}}
       <a href="{{site.whatsapp_link}}" class="btn ghost light" style="position:relative;" target="_blank" rel="noopener">
         <span class="btn-ring"></span>
-        <span class="btn-content">WhatsApp</span>
+        <span class="btn-content"><i class="fa-brands fa-whatsapp fa-ico" aria-hidden="true"></i>WhatsApp</span>
       </a>
       {{/if}}
     </div>
@@ -1549,4 +1569,4 @@
     loadMap(selectedLocation);
   }
 })();
-          </script>
+</script>
