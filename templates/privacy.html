@@ -1,0 +1,617 @@
+<style>
+  .lg-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 3rem 0 2.5rem;
+  }
+
+  .lg-band .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .lg-crumbs {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 1rem;
+  }
+
+  .lg-crumbs a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .lg-crumbs a:hover,
+  .lg-crumbs a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .lg-crumbs .sep {
+    margin: 0 0.4rem;
+  }
+
+  .lg-eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .lg-band h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1.15;
+    color: var(--white);
+    margin: 0 0 0.75rem;
+  }
+
+  .lg-band h1 span {
+    color: var(--blue);
+  }
+
+  .lg-lede {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 62ch;
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .lg-updated {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .lg-toc-band {
+    background: var(--white);
+    padding: 2rem 0 1rem;
+  }
+
+  .lg-toc {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .lg-toc h2 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin: 0 0 1rem;
+    border-left: 3px solid var(--blue);
+    padding-left: 0.75rem;
+  }
+
+  .lg-toc-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .lg-toc-card {
+    border: 1px solid var(--line);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    background: var(--white);
+    padding: 1.25rem;
+  }
+
+  .lg-toc-card .lg-toc-link {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    min-height: 44px;
+    line-height: 44px;
+    border-bottom: 2px solid var(--blue);
+  }
+
+  .lg-toc-card .lg-toc-link:hover,
+  .lg-toc-card .lg-toc-link:focus-visible {
+    color: var(--blue);
+  }
+
+  .lg-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lg-toc-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .lg-toc-list a {
+    display: inline-block;
+    min-height: 32px;
+    line-height: 32px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .lg-toc-list a:hover,
+  .lg-toc-list a:focus-visible {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  .lg-body-band {
+    background: var(--white);
+    padding: 1rem 0 3rem;
+  }
+
+  .lg-body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .lg-body section {
+    margin-bottom: 2.5rem;
+  }
+
+  .lg-body h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--navy);
+    border-left: 4px solid var(--blue);
+    padding-left: 0.75rem;
+    margin: 0 0 1rem;
+  }
+
+  .lg-body h3 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 1.75rem 0 0.5rem;
+    scroll-margin-top: 80px;
+  }
+
+  .lg-body section h2 {
+    scroll-margin-top: 80px;
+  }
+
+  .lg-body p {
+    margin: 0 0 0.85rem;
+  }
+
+  .lg-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .lg-body ul li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .lg-body ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 10px;
+    height: 2px;
+    background: var(--blue);
+  }
+
+  .lg-body a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 2px;
+  }
+
+  .lg-body a:hover,
+  .lg-body a:focus-visible {
+    color: var(--blue);
+  }
+
+  .lg-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0.75rem 0 1.25rem;
+    border: 1px solid var(--line);
+  }
+
+  .lg-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+    font-size: 0.92rem;
+  }
+
+  .lg-table th,
+  .lg-table td {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .lg-table th {
+    background: var(--tint);
+    font-family: var(--font-heading);
+    color: var(--navy);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+
+  .lg-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .lg-backtop {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--blue);
+    text-decoration: none;
+    min-height: 44px;
+    line-height: 44px;
+  }
+
+  .lg-backtop:hover,
+  .lg-backtop:focus-visible {
+    text-decoration: underline;
+  }
+
+  .lg-contact-band {
+    background: var(--tint);
+    padding: 3rem 0;
+  }
+
+  .lg-contact-band .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    text-align: center;
+  }
+
+  .lg-contact-band h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin: 0 0 0.5rem;
+  }
+
+  .lg-contact-band p {
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .lg-contact-band .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (min-width: 700px) {
+    .lg-band {
+      padding: 4rem 0 3rem;
+    }
+
+    .lg-band h1 {
+      font-size: 2.5rem;
+    }
+
+    .lg-toc-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media print {
+    .lg-band {
+      background: #fff !important;
+      color: #000 !important;
+      padding: 1rem 0;
+    }
+
+    .lg-band h1,
+    .lg-band h1 span,
+    .lg-lede,
+    .lg-updated,
+    .lg-eyebrow,
+    .lg-crumbs,
+    .lg-crumbs a {
+      color: #000 !important;
+    }
+
+    .lg-toc-band,
+    .lg-contact-band {
+      background: #fff !important;
+      padding: 0.5rem 0;
+    }
+
+    .lg-toc-card,
+    .lg-table-wrap,
+    .lg-table th {
+      background: #fff !important;
+    }
+
+    .lg-body a {
+      color: #000 !important;
+      text-decoration: none;
+    }
+
+    .lg-body a[href^="/"]::after,
+    .lg-body a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.8em;
+    }
+
+    .lg-backtop,
+    .lg-contact-band .btn,
+    .lg-toc-band .lg-toc-link {
+      display: none !important;
+    }
+  }
+</style>
+
+<section class="lg-band">
+  <div class="wrap">
+    <nav class="lg-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>Privacy and Terms</span>
+    </nav>
+    <span class="lg-eyebrow">Legal</span>
+    <h1>Privacy and <span>Terms</span></h1>
+    <p class="lg-lede">How Cold Snap Engineering Services Limited handles your personal data, and the rules that apply when you use this website.</p>
+    <span class="lg-updated">Last updated: 15 December 2026</span>
+  </div>
+</section>
+
+<section class="lg-toc-band">
+  <div class="lg-toc">
+    <h2>On this page</h2>
+    <div class="lg-toc-cols">
+      <div class="lg-toc-card">
+        <a class="lg-toc-link" href="#privacy">Privacy Policy</a>
+        <ol class="lg-toc-list">
+          <li><a href="#privacy-1">1. Who we are</a></li>
+          <li><a href="#privacy-2">2. What we collect</a></li>
+          <li><a href="#privacy-3">3. Cookies and browser storage</a></li>
+          <li><a href="#privacy-4">4. How we use it</a></li>
+          <li><a href="#privacy-5">5. Our legal grounds</a></li>
+          <li><a href="#privacy-6">6. Who we share it with</a></li>
+          <li><a href="#privacy-7">7. How long we keep it</a></li>
+          <li><a href="#privacy-8">8. Your rights</a></li>
+          <li><a href="#privacy-9">9. Security</a></li>
+          <li><a href="#privacy-10">10. Children</a></li>
+          <li><a href="#privacy-11">11. Changes</a></li>
+          <li><a href="#privacy-12">12. Contact</a></li>
+        </ol>
+      </div>
+      <div class="lg-toc-card">
+        <a class="lg-toc-link" href="#terms">Terms of Use</a>
+        <ol class="lg-toc-list">
+          <li><a href="#terms-1">1. Accepting these terms</a></li>
+          <li><a href="#terms-2">2. Our services and quotes</a></li>
+          <li><a href="#terms-3">3. Enquiries</a></li>
+          <li><a href="#terms-4">4. Accounts</a></li>
+          <li><a href="#terms-5">5. Acceptable use</a></li>
+          <li><a href="#terms-6">6. Content and ownership</a></li>
+          <li><a href="#terms-7">7. Third-party links</a></li>
+          <li><a href="#terms-8">8. No guarantees</a></li>
+          <li><a href="#terms-9">9. Our liability</a></li>
+          <li><a href="#terms-10">10. Changes</a></li>
+          <li><a href="#terms-11">11. Governing law</a></li>
+          <li><a href="#terms-12">12. Contact</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-body-band">
+  <div class="lg-body">
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+
+      <h3 id="privacy-1">1. Who we are</h3>
+      <p>Cold Snap Engineering Services Limited is a company registered in Uganda. It was incorporated on 20 October 2023 and is registered with URSB and URA. Our address is Old Portbell Road, Luzira, Kampala, P.O Box 135931. We are responsible for the personal data collected through this website.</p>
+      {{#if site.email_support}}<p>Email: <a href="mailto:{{site.email_support}}">{{site.email_support}}</a></p>{{/if}}
+      {{#if site.phone_primary_tel}}<p>Phone: <a href="{{site.phone_primary_tel}}">{{site.phone_primary}}</a></p>{{/if}}
+
+      <h3 id="privacy-2">2. What we collect</h3>
+      <ul>
+        <li>Enquiries (contact, quote and fleet forms): your name, email, phone number, the service you ask about, your message, and any details or photos you attach.</li>
+        <li>Accounts: you sign in with Google. We receive your Google email address and name, never your Google password. We store your email, name, your newsletter choice, the date you joined and the date you last signed in.</li>
+        <li>Technical data: your IP address is processed by our hosting and security provider. For spam and abuse limits on forms we keep only a scrambled (hashed) form of it, not the address itself.</li>
+        <li>Emails to us: when you write to an address at coldsnapengineering.com, we log the sender, recipient, subject and size. We do not store the message body in these logs; the message itself goes to our team's inboxes.</li>
+      </ul>
+
+      <h3 id="privacy-3">3. Cookies and browser storage</h3>
+      <p>We use one essential cookie that keeps you signed in. It is secure and HTTP-only, lasts up to 30 days, and is removed when you log out.</p>
+      <p>We also use a small browser storage flag that remembers you have seen the intro animation. It is cleared when you close the tab.</p>
+      <p>We do not use advertising cookies and we do not sell personal data. Embedded Google Maps and Google Fonts may receive your IP address and set their own cookies under Google's policies.</p>
+
+      <h3 id="privacy-4">4. How we use it</h3>
+      <ul>
+        <li>To answer enquiries and prepare quotes.</li>
+        <li>To run your account.</li>
+        <li>To send service emails such as enquiry confirmations and status updates.</li>
+        <li>To send our newsletter only if you chose it, with an unsubscribe link every time.</li>
+        <li>To keep the site secure and stop spam and abuse.</li>
+        <li>To meet legal and accounting duties.</li>
+      </ul>
+
+      <h3 id="privacy-5">5. Our legal grounds</h3>
+      <p>We rely on Uganda's Data Protection and Privacy Act, 2019. Our grounds are:</p>
+      <ul>
+        <li>Your consent, for accounts and the newsletter.</li>
+        <li>Steps needed to give you a quote or a service.</li>
+        <li>Our legitimate interest in running and securing the business.</li>
+        <li>Legal obligations.</li>
+      </ul>
+
+      <h3 id="privacy-6">6. Who we share it with</h3>
+      <p>We share personal data with service providers that process it on our behalf. Our own team receives your enquiries by email. We do not sell your data. We may disclose data when the law requires it. Some providers process data outside Uganda.</p>
+      <div class="lg-table-wrap">
+        <table class="lg-table">
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>What it does for us</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cloudflare</td>
+              <td>Hosting, database, security and email routing.</td>
+            </tr>
+            <tr>
+              <td>Google</td>
+              <td>Firebase sign-in, Maps and Fonts.</td>
+            </tr>
+            <tr>
+              <td>Resend</td>
+              <td>Sending email.</td>
+            </tr>
+            <tr>
+              <td>Cloudinary</td>
+              <td>Image hosting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="privacy-7">7. How long we keep it</h3>
+      <div class="lg-table-wrap">
+        <table class="lg-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>How long</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Enquiries</td>
+              <td>As long as needed to handle them and for our business and accounting records.</td>
+            </tr>
+            <tr>
+              <td>Your account</td>
+              <td>Until you delete it.</td>
+            </tr>
+            <tr>
+              <td>Sign-in sessions</td>
+              <td>Up to 30 days.</td>
+            </tr>
+            <tr>
+              <td>Sign-in and security logs</td>
+              <td>90 days.</td>
+            </tr>
+            <tr>
+              <td>Email logs (sender, recipient, subject, size)</td>
+              <td>90 days.</td>
+            </tr>
+            <tr>
+              <td>Email delivery logs</td>
+              <td>180 days.</td>
+            </tr>
+            <tr>
+              <td>Form spam-protection records</td>
+              <td>3 days.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="privacy-8">8. Your rights</h3>
+      <p>You can ask to see, correct or delete your personal data, object to how we use it, and withdraw consent.</p>
+      <p>You can delete your account yourself on the Account page (<a href="/account">/account</a>), which removes your profile and sign-in. Past enquiries are kept for business records unless you ask us to remove them.</p>
+      <p>You can unsubscribe from the newsletter from any newsletter or from your account.</p>
+      <p>Contact us and we will reply within 30 days. You may also complain to Uganda's Personal Data Protection Office (PDPO) at NITA-U.</p>
+
+      <h3 id="privacy-9">9. Security</h3>
+      <p>We use HTTPS everywhere, secure hosting and restricted access to our admin tools. No system is perfectly secure.</p>
+
+      <h3 id="privacy-10">10. Children</h3>
+      <p>This website is not meant for people under 18 and we do not knowingly collect their data.</p>
+
+      <h3 id="privacy-11">11. Changes</h3>
+      <p>We may update this policy. The date at the top shows the latest version.</p>
+
+      <h3 id="privacy-12">12. Contact</h3>
+      {{#if site.email_support}}<p>Email: <a href="mailto:{{site.email_support}}">{{site.email_support}}</a></p>{{/if}}
+      {{#if site.phone_primary_tel}}<p>Phone: <a href="{{site.phone_primary_tel}}">{{site.phone_primary}}</a></p>{{/if}}
+      {{#if site.postal_address}}<p>Postal address: {{site.postal_address}}</p>{{/if}}
+      {{#if site.address_luzira}}<p>Address: {{site.address_luzira}}</p>{{/if}}
+
+      <a class="lg-backtop" href="#top">Back to top</a>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of Use</h2>
+
+      <h3 id="terms-1">1. Accepting these terms</h3>
+      <p>Using this website means you accept these terms. If you do not agree, please do not use it.</p>
+
+      <h3 id="terms-2">2. Our services and quotes</h3>
+      <p>Information on this site is general. A quote is valid for the period stated in it. A job or hire booking is only agreed when we confirm it in writing. Repairs, engineering work and vehicle or fleet hire are covered by that written quote or agreement.</p>
+
+      <h3 id="terms-3">3. Enquiries</h3>
+      <p>Give accurate information and only send photos you have the right to share.</p>
+
+      <h3 id="terms-4">4. Accounts</h3>
+      <p>You sign in with Google, you are responsible for your account and what happens under it, we may suspend accounts that are misused, and you can delete yours at any time.</p>
+
+      <h3 id="terms-5">5. Acceptable use</h3>
+      <p>Do not break the law, send false or abusive enquiries, upload malware, try to break into, overload or scan the site, or copy it in bulk.</p>
+
+      <h3 id="terms-6">6. Content and ownership</h3>
+      <p>The site's text, design and logo belong to us or our licensors. Client names and letters shown belong to their owners. Do not copy or reuse them without permission.</p>
+
+      <h3 id="terms-7">7. Third-party links</h3>
+      <p>We are not responsible for other websites.</p>
+
+      <h3 id="terms-8">8. No guarantees</h3>
+      <p>The site is provided as it is. We try to keep it accurate and available but cannot promise it will always be.</p>
+
+      <h3 id="terms-9">9. Our liability</h3>
+      <p>To the extent the law allows, we are not liable for indirect or consequential loss from using the website. Nothing here limits liability that cannot be limited by law. Liability for our services is covered by the written quote or agreement.</p>
+
+      <h3 id="terms-10">10. Changes</h3>
+      <p>We may change the site and these terms. Continued use means you accept the updated terms.</p>
+
+      <h3 id="terms-11">11. Governing law</h3>
+      <p>The laws of Uganda apply, and the courts of Uganda have jurisdiction.</p>
+
+      <h3 id="terms-12">12. Contact</h3>
+      {{#if site.email_support}}<p>Email: <a href="mailto:{{site.email_support}}">{{site.email_support}}</a></p>{{/if}}
+      {{#if site.phone_primary_tel}}<p>Phone: <a href="{{site.phone_primary_tel}}">{{site.phone_primary}}</a></p>{{/if}}
+      {{#if site.postal_address}}<p>Postal address: {{site.postal_address}}</p>{{/if}}
+      {{#if site.address_luzira}}<p>Address: {{site.address_luzira}}</p>{{/if}}
+
+      <a class="lg-backtop" href="#top">Back to top</a>
+    </section>
+
+  </div>
+</section>
+
+<section class="lg-contact-band">
+  <div class="wrap">
+    <h2>Questions about this page?</h2>
+    <p>If anything here is unclear, get in touch and we will explain it.</p>
+    <a class="btn" href="/contact"><span class="btn-ring"></span><span class="btn-content">Contact us</span></a>
+  </div>
+</section>
+<!-- END OF PAGE -->
