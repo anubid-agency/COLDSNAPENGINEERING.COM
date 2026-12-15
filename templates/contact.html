@@ -1,0 +1,1720 @@
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .ct-section {
+    background: var(--tint);
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .ct-head {
+    margin-bottom: 2.25rem;
+  }
+
+  .ct-head h1 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    margin: 0 0 0.65rem;
+  }
+
+  .ct-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .ct-grid {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .ct-card-shell {
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .ct-card {
+    background: var(--white);
+    padding: 1.5rem 1.25rem;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  }
+
+  @media (min-width: 600px) {
+    .ct-card {
+      padding: 2rem 1.75rem;
+    }
+  }
+
+  .ct-card .btn {
+    min-height: 44px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .ct-card .btn:disabled,
+  .ct-card .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .ct-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ct-tab {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--tint);
+    color: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .ct-tab:hover,
+  .ct-tab:focus-visible {
+    border-color: var(--blue);
+    background: #e6eef8;
+  }
+
+  .ct-tab[aria-selected="true"] {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  .ct-signed-note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    background: var(--tint);
+    border-left: 3px solid var(--blue);
+    padding: 0.6rem 0.85rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .ct-field {
+    margin-bottom: 1.15rem;
+  }
+
+  .ct-field label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .ct-req {
+    color: #8a0f0f;
+    font-weight: 700;
+    margin-left: 2px;
+  }
+
+  .ct-input,
+  .ct-select,
+  .ct-textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    transition: border-color 0.18s ease;
+  }
+
+  .ct-input:focus,
+  .ct-select:focus,
+  .ct-textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+  }
+
+  .ct-input[aria-invalid="true"],
+  .ct-select[aria-invalid="true"],
+  .ct-textarea[aria-invalid="true"] {
+    border-color: #8a0f0f;
+  }
+
+  .ct-textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .ct-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 600px) {
+    .ct-row-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .ct-err {
+    margin: 0.35rem 0 0;
+    font-size: 0.84rem;
+    color: #8a0f0f;
+    font-weight: 600;
+  }
+
+  .ct-hint {
+    margin: 0.35rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .ct-file-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .ct-photo-msg {
+    margin: 0.45rem 0 0;
+    font-size: 0.85rem;
+    color: #8a0f0f;
+    font-weight: 600;
+  }
+
+  .ct-photo-list {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .ct-photo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--line);
+    background: var(--tint);
+  }
+
+  .ct-photo-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .ct-photo-name {
+    flex: 1;
+    font-size: 0.86rem;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .ct-remove-btn {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--white);
+    color: #8a0f0f;
+    border: 1px solid #8a0f0f;
+    border-radius: 0;
+  }
+
+  .ct-remove-btn:hover,
+  .ct-remove-btn:focus-visible {
+    background: #8a0f0f;
+    color: var(--white);
+  }
+
+  .ct-trap {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .ct-turnstile-wrap {
+    margin: 1rem 0 1.25rem;
+    min-height: 65px;
+  }
+
+  .ct-submit {
+    width: 100%;
+  }
+
+  .ct-status {
+    margin: 0.9rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #8a0f0f;
+    min-height: 1.35em;
+  }
+
+  .ct-success-box {
+    border: 1px solid var(--navy);
+    background: var(--tint);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .ct-success-box h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.6rem;
+  }
+
+  .ct-success-box p {
+    margin: 0 0 0.6rem;
+    color: var(--ink);
+    font-size: 0.96rem;
+  }
+
+  .ct-success-ref {
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .ct-side-title {
+    font-size: 1.35rem;
+    margin: 0 0 1rem;
+  }
+
+  .ct-reach-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ct-reach-item {
+    border-top: 1px solid var(--line);
+    padding-top: 0.9rem;
+  }
+
+  .ct-reach-item:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .ct-reach-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .ct-reach-link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+  }
+
+  .ct-reach-link:hover {
+    color: var(--blue);
+  }
+
+  .ct-reach-addr {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+</style>
+
+<section class="ct-section" aria-label="Contact">
+  <div class="wrap">
+    <div class="section-head ct-head">
+      <span class="eyebrow">Get in touch</span>
+      <h1>Contact <span>us</span></h1>
+      <p>Send a message, request a quote, or book a vehicle — we reply quickly.</p>
+    </div>
+
+    <div class="ct-grid">
+      <!-- Main column -->
+      <div class="ct-card-shell">
+        <div class="ct-card">
+          <div class="ct-tablist" role="tablist" aria-label="Contact options">
+            <button
+              type="button"
+              class="ct-tab"
+              role="tab"
+              id="tab-message"
+              aria-selected="true"
+              aria-controls="panel-message"
+              data-form="message"
+            >Send a message</button>
+            <button
+              type="button"
+              class="ct-tab"
+              role="tab"
+              id="tab-quote"
+              aria-selected="false"
+              aria-controls="panel-quote"
+              data-form="quote"
+              tabindex="-1"
+            >Request a quote</button>
+            <button
+              type="button"
+              class="ct-tab"
+              role="tab"
+              id="tab-fleet"
+              aria-selected="false"
+              aria-controls="panel-fleet"
+              data-form="fleet"
+              tabindex="-1"
+            >Book a vehicle</button>
+          </div>
+
+          <p class="ct-signed-note" id="ct-signed-note" aria-live="polite" hidden></p>
+
+          <!-- PANEL 1: SEND A MESSAGE -->
+          <div id="panel-message" role="tabpanel" aria-labelledby="tab-message">
+            <form id="form-message" novalidate>
+              <div id="success-message" class="ct-success-box" hidden>
+                <h2>Request received</h2>
+                <p>Thank you. We have received your request.</p>
+                <p>Your reference is <span class="ct-success-ref" id="ref-message"></span>.</p>
+                <button type="button" class="btn" id="again-message">Send another</button>
+              </div>
+
+              <div id="body-message">
+                <div class="ct-field">
+                  <label for="msg-name">Name <span class="ct-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="msg-name" name="name" class="ct-input" autocomplete="name" maxlength="100">
+                  <p class="ct-err" id="err-msg-name" hidden></p>
+                </div>
+
+                <div class="ct-row-2">
+                  <div class="ct-field">
+                    <label for="msg-phone">Phone</label>
+                    <input type="tel" id="msg-phone" name="phone" class="ct-input" autocomplete="tel" inputmode="tel" maxlength="20">
+                    <p class="ct-err" id="err-msg-phone" hidden></p>
+                  </div>
+
+                  <div class="ct-field">
+                    <label for="msg-email">Email</label>
+                    <input type="email" id="msg-email" name="email" class="ct-input" autocomplete="email" maxlength="254">
+                    <p class="ct-err" id="err-msg-email" hidden></p>
+                  </div>
+                </div>
+                <p class="ct-hint" style="margin-top:-0.5rem;margin-bottom:1.15rem;">Provide at least one of phone or email.</p>
+
+                <div class="ct-field">
+                  <label for="msg-message">Message <span class="ct-req" aria-hidden="true">*</span></label>
+                  <textarea id="msg-message" name="message" class="ct-textarea" maxlength="2000"></textarea>
+                  <p class="ct-err" id="err-msg-message" hidden></p>
+                </div>
+
+                <div class="ct-trap" aria-hidden="true">
+                  <label for="msg-website">Website</label>
+                  <input type="text" id="msg-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="ct-turnstile-wrap" id="ts-widget-message"></div>
+
+                <button type="submit" class="btn ct-submit" id="submit-message">Send message</button>
+                <p class="ct-status" id="status-message" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- PANEL 2: REQUEST A QUOTE -->
+          <div id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+            <form id="form-quote" novalidate>
+              <div id="success-quote" class="ct-success-box" hidden>
+                <h2>Request received</h2>
+                <p>Thank you. We have received your request.</p>
+                <p>Your reference is <span class="ct-success-ref" id="ref-quote"></span>.</p>
+                <button type="button" class="btn" id="again-quote">Send another</button>
+              </div>
+
+              <div id="body-quote">
+                <div class="ct-field">
+                  <label for="qt-name">Name <span class="ct-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="qt-name" name="name" class="ct-input" autocomplete="name" maxlength="100">
+                  <p class="ct-err" id="err-qt-name" hidden></p>
+                </div>
+
+                <div class="ct-row-2">
+                  <div class="ct-field">
+                    <label for="qt-phone">Phone</label>
+                    <input type="tel" id="qt-phone" name="phone" class="ct-input" autocomplete="tel" inputmode="tel" maxlength="20">
+                    <p class="ct-err" id="err-qt-phone" hidden></p>
+                  </div>
+
+                  <div class="ct-field">
+                    <label for="qt-email">Email</label>
+                    <input type="email" id="qt-email" name="email" class="ct-input" autocomplete="email" maxlength="254">
+                    <p class="ct-err" id="err-qt-email" hidden></p>
+                  </div>
+                </div>
+                <p class="ct-hint" style="margin-top:-0.5rem;margin-bottom:1.15rem;">Provide at least one of phone or email.</p>
+
+                <div class="ct-field">
+                  <label for="qt-service">Service <span class="ct-req" aria-hidden="true">*</span></label>
+                  <select id="qt-service" name="service_slug" class="ct-select">
+                    <option value="" disabled selected>Choose a service</option>
+                    {{#each services_tree}}
+                    <option value="{{this.slug}}">{{this.heading}}</option>
+                    {{#each this.children}}
+                    <option value="{{this.slug}}">- {{this.heading}}</option>
+                    {{/each}}
+                    {{/each}}
+                  </select>
+                  <p class="ct-err" id="err-qt-service" hidden></p>
+                </div>
+
+                <div class="ct-field">
+                  <label for="qt-location">Where is the work?</label>
+                  <input type="text" id="qt-location" name="location" class="ct-input" maxlength="150">
+                  <p class="ct-err" id="err-qt-location" hidden></p>
+                </div>
+
+                <div class="ct-field">
+                  <label for="qt-message">What do you need? <span class="ct-req" aria-hidden="true">*</span></label>
+                  <textarea id="qt-message" name="message" class="ct-textarea" maxlength="2000"></textarea>
+                  <p class="ct-err" id="err-qt-message" hidden></p>
+                </div>
+
+                <div class="ct-field">
+                  <label for="qt-photos">Photos</label>
+                  <input type="file" id="qt-photos" name="photos" class="ct-file-input" accept="image/jpeg,image/png,image/webp" multiple>
+                  <p class="ct-hint">Up to 3 photos (JPEG, PNG or WebP, max 5 MB each).</p>
+                  <p class="ct-photo-msg" id="qt-photo-msg" aria-live="polite" hidden></p>
+                  <div class="ct-photo-list" id="qt-photo-list"></div>
+                </div>
+
+                <div class="ct-trap" aria-hidden="true">
+                  <label for="qt-website">Website</label>
+                  <input type="text" id="qt-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="ct-turnstile-wrap" id="ts-widget-quote"></div>
+
+                <button type="submit" class="btn ct-submit" id="submit-quote">Request quote</button>
+                <p class="ct-status" id="status-quote" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- PANEL 3: BOOK A VEHICLE -->
+          <div id="panel-fleet" role="tabpanel" aria-labelledby="tab-fleet" hidden>
+            <form id="form-fleet" novalidate>
+              <div id="success-fleet" class="ct-success-box" hidden>
+                <h2>Request received</h2>
+                <p>Thank you. We have received your request.</p>
+                <p>Your reference is <span class="ct-success-ref" id="ref-fleet"></span>.</p>
+                <button type="button" class="btn" id="again-fleet">Send another</button>
+              </div>
+
+              <div id="body-fleet">
+                <div class="ct-field">
+                  <label for="fl-name">Name <span class="ct-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="fl-name" name="name" class="ct-input" autocomplete="name" maxlength="100">
+                  <p class="ct-err" id="err-fl-name" hidden></p>
+                </div>
+
+                <div class="ct-row-2">
+                  <div class="ct-field">
+                    <label for="fl-phone">Phone</label>
+                    <input type="tel" id="fl-phone" name="phone" class="ct-input" autocomplete="tel" inputmode="tel" maxlength="20">
+                    <p class="ct-err" id="err-fl-phone" hidden></p>
+                  </div>
+
+                  <div class="ct-field">
+                    <label for="fl-email">Email</label>
+                    <input type="email" id="fl-email" name="email" class="ct-input" autocomplete="email" maxlength="254">
+                    <p class="ct-err" id="err-fl-email" hidden></p>
+                  </div>
+                </div>
+                <p class="ct-hint" style="margin-top:-0.5rem;margin-bottom:1.15rem;">Provide at least one of phone or email.</p>
+
+                <div class="ct-row-2">
+                  <div class="ct-field">
+                    <label for="fl-need">Transport need <span class="ct-req" aria-hidden="true">*</span></label>
+                    <select id="fl-need" name="need" class="ct-select">
+                      <option value="" disabled selected>Choose transport need</option>
+                      <option value="rental">Vehicle rental</option>
+                      <option value="transfer">Airport or trip transfer</option>
+                      <option value="service">Other transport service (deliveries, tours, events, corporate)</option>
+                    </select>
+                    <p class="ct-err" id="err-fl-need" hidden></p>
+                  </div>
+
+                  <div class="ct-field">
+                    <label for="fl-vehicle">Vehicle type <span class="ct-req" aria-hidden="true">*</span></label>
+                    <select id="fl-vehicle" name="vehicle_type" class="ct-select">
+                      <option value="" disabled selected>Choose vehicle type</option>
+                      <option value="sedan">Sedan</option>
+                      <option value="suv">SUV</option>
+                      <option value="pickup">Pickup</option>
+                      <option value="coaster">Coaster</option>
+                      <option value="truck">Truck</option>
+                      <option value="van">Van</option>
+                    </select>
+                    <p class="ct-err" id="err-fl-vehicle" hidden></p>
+                  </div>
+                </div>
+
+                <div class="ct-row-2">
+                  <div class="ct-field">
+                    <label for="fl-pickup-date">Pickup date <span class="ct-req" aria-hidden="true">*</span></label>
+                    <input type="date" id="fl-pickup-date" name="pickup_date" class="ct-input">
+                    <p class="ct-err" id="err-fl-pickup-date" hidden></p>
+                  </div>
+
+                  <div class="ct-field">
+                    <label for="fl-return-date">Return date</label>
+                    <input type="date" id="fl-return-date" name="return_date" class="ct-input">
+                    <p class="ct-err" id="err-fl-return-date" hidden></p>
+                  </div>
+                </div>
+
+                <div class="ct-row-2">
+                  <div class="ct-field">
+                    <label for="fl-pickup-loc">Pickup location <span class="ct-req" aria-hidden="true">*</span></label>
+                    <input type="text" id="fl-pickup-loc" name="pickup_location" class="ct-input" maxlength="150">
+                    <p class="ct-err" id="err-fl-pickup-loc" hidden></p>
+                  </div>
+
+                  <div class="ct-field">
+                    <label for="fl-dropoff-loc">Drop-off location</label>
+                    <input type="text" id="fl-dropoff-loc" name="dropoff_location" class="ct-input" maxlength="150">
+                    <p class="ct-err" id="err-fl-dropoff-loc" hidden></p>
+                  </div>
+                </div>
+
+                <div class="ct-field">
+                  <label for="fl-passengers">Passengers</label>
+                  <input type="number" id="fl-passengers" name="passengers" class="ct-input" min="1" max="100" step="1">
+                  <p class="ct-err" id="err-fl-passengers" hidden></p>
+                </div>
+
+                <div class="ct-field">
+                  <label for="fl-message">Additional notes</label>
+                  <textarea id="fl-message" name="message" class="ct-textarea" maxlength="2000"></textarea>
+                  <p class="ct-err" id="err-fl-message" hidden></p>
+                </div>
+
+                <div class="ct-trap" aria-hidden="true">
+                  <label for="fl-website">Website</label>
+                  <input type="text" id="fl-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="ct-turnstile-wrap" id="ts-widget-fleet"></div>
+
+                <button type="submit" class="btn ct-submit" id="submit-fleet">Book vehicle</button>
+                <p class="ct-status" id="status-fleet" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side column -->
+      <aside class="ct-card-shell" aria-label="Reach us directly">
+        <div class="ct-card">
+          <h2 class="ct-side-title">Reach us directly</h2>
+          <div class="ct-reach-list">
+            {{#if site.phone_primary_tel}}
+            <div class="ct-reach-item">
+              <span class="ct-reach-label">Call</span>
+              <a href="{{site.phone_primary_tel}}" class="ct-reach-link">{{site.phone_primary}}</a>
+            </div>
+            {{/if}}
+
+            {{#if site.whatsapp_link}}
+            <div class="ct-reach-item">
+              <span class="ct-reach-label">WhatsApp</span>
+              <a href="{{site.whatsapp_link}}" class="ct-reach-link" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            </div>
+            {{/if}}
+
+            {{#if site.email_support}}
+            <div class="ct-reach-item">
+              <span class="ct-reach-label">Email</span>
+              <a href="mailto:{{site.email_support}}" class="ct-reach-link">{{site.email_support}}</a>
+            </div>
+            {{/if}}
+
+            {{#if site.address_luzira}}
+            <div class="ct-reach-item">
+              <span class="ct-reach-label">Luzira office</span>
+              <p class="ct-reach-addr">{{site.address_luzira}}</p>
+            </div>
+            {{/if}}
+
+            {{#if site.address_mutungo}}
+            <div class="ct-reach-item">
+              <span class="ct-reach-label">Mutungo office</span>
+              <p class="ct-reach-addr">{{site.address_mutungo}}</p>
+            </div>
+            {{/if}}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  var TURNSTILE_KEY = {{json turnstile_site_key}};
+  var PRESET_SLUG = {{json contact_service.slug}};
+
+  var MAX_PHOTOS = 3;
+  var MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+  var MAX_PHOTO_DIM = 2000;
+  var ALLOWED_TYPES = {
+    "image/jpeg": true,
+    "image/png": true,
+    "image/webp": true
+  };
+
+  var ERROR_MAP = {
+    invalid_body: "Please check the form and try again.",
+    too_large: "Your files are too large. Use up to 3 photos of 5 MB each.",
+    bad_type: "Only JPEG, PNG or WebP photos are allowed.",
+    upload_failed: "Photo upload failed. Please try again.",
+    rate_limited: "Too many requests. Please try again later, or call or WhatsApp us.",
+    captcha_failed: "Please complete the security check and try again.",
+    forbidden: "Please open the site at https://coldsnapengineering.com and try again."
+  };
+
+  var FORM_KEYS = ["message", "quote", "fleet"];
+
+  var tabs = {
+    message: document.getElementById("tab-message"),
+    quote: document.getElementById("tab-quote"),
+    fleet: document.getElementById("tab-fleet")
+  };
+  var tabList = [tabs.message, tabs.quote, tabs.fleet];
+
+  var panels = {
+    message: document.getElementById("panel-message"),
+    quote: document.getElementById("panel-quote"),
+    fleet: document.getElementById("panel-fleet")
+  };
+
+  var bodies = {
+    message: document.getElementById("body-message"),
+    quote: document.getElementById("body-quote"),
+    fleet: document.getElementById("body-fleet")
+  };
+
+  var successes = {
+    message: document.getElementById("success-message"),
+    quote: document.getElementById("success-quote"),
+    fleet: document.getElementById("success-fleet")
+  };
+
+  var refs = {
+    message: document.getElementById("ref-message"),
+    quote: document.getElementById("ref-quote"),
+    fleet: document.getElementById("ref-fleet")
+  };
+
+  var againBtns = {
+    message: document.getElementById("again-message"),
+    quote: document.getElementById("again-quote"),
+    fleet: document.getElementById("again-fleet")
+  };
+
+  var forms = {
+    message: document.getElementById("form-message"),
+    quote: document.getElementById("form-quote"),
+    fleet: document.getElementById("form-fleet")
+  };
+
+  var submits = {
+    message: document.getElementById("submit-message"),
+    quote: document.getElementById("submit-quote"),
+    fleet: document.getElementById("submit-fleet")
+  };
+
+  var defaultSubmitLabels = {
+    message: submits.message.textContent,
+    quote: submits.quote.textContent,
+    fleet: submits.fleet.textContent
+  };
+
+  var statuses = {
+    message: document.getElementById("status-message"),
+    quote: document.getElementById("status-quote"),
+    fleet: document.getElementById("status-fleet")
+  };
+
+  var tsContainers = {
+    message: document.getElementById("ts-widget-message"),
+    quote: document.getElementById("ts-widget-quote"),
+    fleet: document.getElementById("ts-widget-fleet")
+  };
+
+  var signedNote = document.getElementById("ct-signed-note");
+
+  var qtServiceSelect = document.getElementById("qt-service");
+  var qtPhotoInput = document.getElementById("qt-photos");
+  var qtPhotoMsg = document.getElementById("qt-photo-msg");
+  var qtPhotoList = document.getElementById("qt-photo-list");
+
+  var flPickupDate = document.getElementById("fl-pickup-date");
+  var flReturnDate = document.getElementById("fl-return-date");
+
+  var tsWidgetIds = { message: null, quote: null, fleet: null };
+  var tsTokens = { message: "", quote: "", fleet: "" };
+  var tsRendered = { message: false, quote: false, fleet: false };
+  var tsScriptReady = false;
+  var tsScriptFailed = false;
+  var submitting = { message: false, quote: false, fleet: false };
+  var photoEntries = [];
+  var presetCleared = false;
+
+  function cleanText(val) {
+    if (typeof val !== "string") return "";
+    return val.replace(/[\x00-\x1F\x7F]/g, "").trim();
+  }
+
+  function cleanPhone(val) {
+    var s = cleanText(val).replace(/[\s\-()]/g, "");
+    return s;
+  }
+
+  function isValidPhone(cleaned) {
+    if (!cleaned) return false;
+    return /^\+?[0-9]{7,15}$/.test(cleaned);
+  }
+
+  function cleanEmail(val) {
+    return cleanText(val).toLowerCase();
+  }
+
+  function isValidEmail(cleaned) {
+    if (!cleaned || cleaned.length > 254) return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned);
+  }
+
+  function getTodayLocalIso() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    return String(y) + "-" + (m < 10 ? "0" + m : String(m)) + "-" + (d < 10 ? "0" + d : String(d));
+  }
+
+  function initDateBounds() {
+    var today = getTodayLocalIso();
+    flPickupDate.min = today;
+    syncReturnDateMin();
+  }
+
+  function syncReturnDateMin() {
+    var today = getTodayLocalIso();
+    var pickup = cleanText(flPickupDate.value);
+    var minRet = pickup && pickup >= today ? pickup : today;
+    flReturnDate.min = minRet;
+  }
+
+  function applyPresetService() {
+    if (presetCleared) return;
+    if (!PRESET_SLUG) return;
+    for (var i = 0; i < qtServiceSelect.options.length; i++) {
+      if (qtServiceSelect.options[i].value === PRESET_SLUG) {
+        qtServiceSelect.selectedIndex = i;
+        break;
+      }
+    }
+  }
+
+  function getInitialTab() {
+    if (PRESET_SLUG === "transport-fleet") return "fleet";
+    if (PRESET_SLUG) return "quote";
+    var h = window.location.hash ? window.location.hash.toLowerCase() : "";
+    if (h === "#quote") return "quote";
+    if (h === "#fleet") return "fleet";
+    return "message";
+  }
+
+  function setTurnstileUnavailableState() {
+    for (var i = 0; i < FORM_KEYS.length; i++) {
+      var k = FORM_KEYS[i];
+      submits[k].disabled = true;
+      statuses[k].textContent = "This form is temporarily unavailable. Please call or WhatsApp us.";
+    }
+  }
+
+  function renderTurnstileForForm(key) {
+    if (tsRendered[key]) return;
+    if (!TURNSTILE_KEY || tsScriptFailed) {
+      setTurnstileUnavailableState();
+      return;
+    }
+    if (!tsScriptReady || !window.turnstile || typeof window.turnstile.render !== "function") {
+      return;
+    }
+    try {
+      var widgetId = window.turnstile.render(tsContainers[key], {
+        sitekey: TURNSTILE_KEY,
+        callback: function (token) {
+          tsTokens[key] = token || "";
+        },
+        "expired-callback": function () {
+          tsTokens[key] = "";
+        },
+        "error-callback": function () {
+          tsTokens[key] = "";
+        }
+      });
+      tsWidgetIds[key] = widgetId;
+      tsRendered[key] = true;
+    } catch (e) {
+      setTurnstileUnavailableState();
+    }
+  }
+
+  function resetTurnstileForForm(key) {
+    tsTokens[key] = "";
+    if (window.turnstile && typeof window.turnstile.reset === "function" && tsWidgetIds[key] !== null) {
+      try {
+        window.turnstile.reset(tsWidgetIds[key]);
+      } catch (e) {
+        // Ignore reset failure
+      }
+    }
+  }
+
+  function selectTab(key, moveFocus) {
+    for (var i = 0; i < FORM_KEYS.length; i++) {
+      var k = FORM_KEYS[i];
+      var active = k === key;
+      tabs[k].setAttribute("aria-selected", active ? "true" : "false");
+      tabs[k].setAttribute("tabindex", active ? "0" : "-1");
+      panels[k].hidden = !active;
+    }
+    if (moveFocus) {
+      tabs[key].focus();
+    }
+    if (tsScriptFailed || !TURNSTILE_KEY) {
+      setTurnstileUnavailableState();
+    } else {
+      renderTurnstileForForm(key);
+    }
+  }
+
+  for (var tIdx = 0; tIdx < FORM_KEYS.length; tIdx++) {
+    (function (idx) {
+      var k = FORM_KEYS[idx];
+      tabs[k].addEventListener("click", function () {
+        selectTab(k, false);
+      });
+      tabs[k].addEventListener("keydown", function (e) {
+        var nextIdx = null;
+        if (e.key === "ArrowRight") {
+          nextIdx = (idx + 1) % tabList.length;
+        } else if (e.key === "ArrowLeft") {
+          nextIdx = (idx - 1 + tabList.length) % tabList.length;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectTab(FORM_KEYS[nextIdx], true);
+        }
+      });
+    })(tIdx);
+  }
+
+  function setFieldError(inputEl, errEl, msg) {
+    if (msg) {
+      inputEl.setAttribute("aria-invalid", "true");
+      inputEl.setAttribute("aria-describedby", errEl.id);
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      inputEl.removeAttribute("aria-invalid");
+      inputEl.removeAttribute("aria-describedby");
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
+  }
+
+  function validateCommonFields(prefix) {
+    var nameEl = document.getElementById(prefix + "-name");
+    var phoneEl = document.getElementById(prefix + "-phone");
+    var emailEl = document.getElementById(prefix + "-email");
+    var errName = document.getElementById("err-" + prefix + "-name");
+    var errPhone = document.getElementById("err-" + prefix + "-phone");
+    var errEmail = document.getElementById("err-" + prefix + "-email");
+
+    var nameVal = cleanText(nameEl.value);
+    var phoneRaw = cleanText(phoneEl.value);
+    var phoneCleaned = cleanPhone(phoneEl.value);
+    var emailVal = cleanEmail(emailEl.value);
+
+    var errors = [];
+
+    if (!nameVal) {
+      setFieldError(nameEl, errName, "Please enter your name.");
+      errors.push(nameEl);
+    } else if (nameVal.length > 100) {
+      setFieldError(nameEl, errName, "Name must be 100 characters or fewer.");
+      errors.push(nameEl);
+    } else {
+      setFieldError(nameEl, errName, "");
+    }
+
+    var phoneOk = true;
+    if (phoneRaw) {
+      if (phoneRaw.length > 20 || !isValidPhone(phoneCleaned)) {
+        setFieldError(phoneEl, errPhone, "Enter a valid phone number (7 to 15 digits, optional leading +).");
+        errors.push(phoneEl);
+        phoneOk = false;
+      } else {
+        setFieldError(phoneEl, errPhone, "");
+      }
+    } else {
+      setFieldError(phoneEl, errPhone, "");
+    }
+
+    var emailOk = true;
+    if (emailVal) {
+      if (!isValidEmail(emailVal)) {
+        setFieldError(emailEl, errEmail, "Enter a valid email address.");
+        errors.push(emailEl);
+        emailOk = false;
+      } else {
+        setFieldError(emailEl, errEmail, "");
+      }
+    } else {
+      setFieldError(emailEl, errEmail, "");
+    }
+
+    if (!phoneRaw && !emailVal) {
+      setFieldError(phoneEl, errPhone, "Provide a phone number or email address.");
+      setFieldError(emailEl, errEmail, "Provide an email address or phone number.");
+      if (errors.indexOf(phoneEl) === -1) errors.push(phoneEl);
+    } else if (phoneOk && emailOk && !phoneRaw && emailVal) {
+      setFieldError(phoneEl, errPhone, "");
+    } else if (phoneOk && emailOk && phoneRaw && !emailVal) {
+      setFieldError(emailEl, errEmail, "");
+    }
+
+    return {
+      valid: errors.length === 0,
+      firstInvalid: errors.length > 0 ? errors[0] : null,
+      name: nameVal,
+      phone: phoneCleaned,
+      email: emailVal
+    };
+  }
+
+  function showPhotoMessage(text) {
+    if (text) {
+      qtPhotoMsg.textContent = text;
+      qtPhotoMsg.hidden = false;
+    } else {
+      qtPhotoMsg.textContent = "";
+      qtPhotoMsg.hidden = true;
+    }
+  }
+
+  function clearPhotoEntries() {
+    for (var i = 0; i < photoEntries.length; i++) {
+      if (photoEntries[i].url) {
+        try {
+          URL.revokeObjectURL(photoEntries[i].url);
+        } catch (e) {
+          // Ignore revoke error
+        }
+      }
+    }
+    photoEntries = [];
+    qtPhotoList.innerHTML = "";
+  }
+
+  function renderPhotoEntries() {
+    qtPhotoList.innerHTML = "";
+    for (var i = 0; i < photoEntries.length; i++) {
+      (function (idx) {
+        var entry = photoEntries[idx];
+        var row = document.createElement("div");
+        row.className = "ct-photo-item";
+
+        var img = document.createElement("img");
+        img.className = "ct-photo-thumb";
+        img.src = entry.url;
+        img.alt = entry.name;
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "ct-photo-name";
+        nameSpan.textContent = entry.name;
+
+        var remBtn = document.createElement("button");
+        remBtn.type = "button";
+        remBtn.className = "ct-remove-btn";
+        remBtn.textContent = "Remove";
+        remBtn.addEventListener("click", function () {
+          if (photoEntries[idx] && photoEntries[idx].url) {
+            try {
+              URL.revokeObjectURL(photoEntries[idx].url);
+            } catch (e) {
+              // Ignore
+            }
+          }
+          photoEntries.splice(idx, 1);
+          showPhotoMessage("");
+          renderPhotoEntries();
+        });
+
+        row.appendChild(img);
+        row.appendChild(nameSpan);
+        row.appendChild(remBtn);
+        qtPhotoList.appendChild(row);
+      })(i);
+    }
+  }
+
+  qtPhotoInput.addEventListener("change", function () {
+    showPhotoMessage("");
+    var files = qtPhotoInput.files;
+    if (!files || files.length === 0) return;
+
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (!ALLOWED_TYPES[f.type]) {
+        showPhotoMessage("Only JPEG, PNG or WebP photos are allowed.");
+        continue;
+      }
+      if (f.size > MAX_PHOTO_BYTES) {
+        showPhotoMessage("Each photo must be 5 MB or smaller.");
+        continue;
+      }
+      if (photoEntries.length >= MAX_PHOTOS) {
+        showPhotoMessage("You can attach up to 3 photos.");
+        break;
+      }
+      var objUrl = URL.createObjectURL(f);
+      photoEntries.push({
+        file: f,
+        name: f.name,
+        url: objUrl
+      });
+    }
+
+    qtPhotoInput.value = "";
+    renderPhotoEntries();
+  });
+
+  function shrinkPhotoIfNeeded(file) {
+    return new Promise(function (resolve, reject) {
+      var imgUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) {
+            URL.revokeObjectURL(imgUrl);
+            resolve(file);
+            return;
+          }
+          var maxSide = Math.max(w, h);
+          var scale = maxSide > MAX_PHOTO_DIM ? (MAX_PHOTO_DIM / maxSide) : 1;
+          var targetW = Math.max(1, Math.round(w * scale));
+          var targetH = Math.max(1, Math.round(h * scale));
+
+          var canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          URL.revokeObjectURL(imgUrl);
+
+          canvas.toBlob(function (blob) {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            if (blob.size < file.size) {
+              var outName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+              var outFile = new File([blob], outName, { type: "image/jpeg" });
+              resolve(outFile);
+            } else {
+              resolve(file);
+            }
+          }, "image/jpeg", 0.85);
+        } catch (err) {
+          URL.revokeObjectURL(imgUrl);
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(imgUrl);
+        reject(new Error("image_load_failed"));
+      };
+      img.src = imgUrl;
+    });
+  }
+
+  function mapServerError(errCode) {
+    if (errCode && ERROR_MAP[errCode]) {
+      return ERROR_MAP[errCode];
+    }
+    return "Something went wrong. Please try again.";
+  }
+
+  function setFormSubmitting(key, isSub) {
+    submitting[key] = isSub;
+    submits[key].disabled = isSub;
+    submits[key].textContent = isSub ? "Sending..." : defaultSubmitLabels[key];
+  }
+
+  function showSuccess(key, refCode) {
+    bodies[key].hidden = true;
+    refs[key].textContent = refCode ? String(refCode) : "";
+    successes[key].hidden = false;
+  }
+
+  function resetFormToFresh(key) {
+    forms[key].reset();
+    statuses[key].textContent = "";
+
+    var fieldInputs = forms[key].querySelectorAll(".ct-input, .ct-select, .ct-textarea");
+    for (var i = 0; i < fieldInputs.length; i++) {
+      fieldInputs[i].removeAttribute("aria-invalid");
+      fieldInputs[i].removeAttribute("aria-describedby");
+    }
+    var fieldErrs = forms[key].querySelectorAll(".ct-err");
+    for (var j = 0; j < fieldErrs.length; j++) {
+      fieldErrs[j].textContent = "";
+      fieldErrs[j].hidden = true;
+    }
+
+    if (key === "quote") {
+      presetCleared = true;
+      qtServiceSelect.selectedIndex = 0;
+      clearPhotoEntries();
+      showPhotoMessage("");
+    }
+
+    if (key === "fleet") {
+      initDateBounds();
+    }
+
+    resetTurnstileForForm(key);
+    setFormSubmitting(key, false);
+
+    successes[key].hidden = true;
+    bodies[key].hidden = false;
+  }
+
+  for (var aIdx = 0; aIdx < FORM_KEYS.length; aIdx++) {
+    (function (k) {
+      againBtns[k].addEventListener("click", function () {
+        resetFormToFresh(k);
+      });
+    })(FORM_KEYS[aIdx]);
+  }
+
+  function finishWithError(key, message) {
+    resetTurnstileForForm(key);
+    setFormSubmitting(key, false);
+    statuses[key].textContent = message;
+    statuses[key].focus();
+    if (!statuses[key].hasAttribute("tabindex")) {
+      statuses[key].setAttribute("tabindex", "-1");
+    }
+    statuses[key].focus();
+  }
+
+  // 1. SEND A MESSAGE
+  forms.message.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (submitting.message || tsScriptFailed || !TURNSTILE_KEY) return;
+
+    statuses.message.textContent = "";
+    var common = validateCommonFields("msg");
+    var msgEl = document.getElementById("msg-message");
+    var errMsg = document.getElementById("err-msg-message");
+    var msgVal = cleanText(msgEl.value);
+
+    var firstInvalid = common.firstInvalid;
+    var ok = common.valid;
+
+    if (!msgVal) {
+      setFieldError(msgEl, errMsg, "Please enter a message.");
+      if (!firstInvalid) firstInvalid = msgEl;
+      ok = false;
+    } else if (msgVal.length > 2000) {
+      setFieldError(msgEl, errMsg, "Message must be 2000 characters or fewer.");
+      if (!firstInvalid) firstInvalid = msgEl;
+      ok = false;
+    } else {
+      setFieldError(msgEl, errMsg, "");
+    }
+
+    if (!ok) {
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (!tsTokens.message) {
+      statuses.message.textContent = "Please complete the security check.";
+      return;
+    }
+
+    setFormSubmitting("message", true);
+
+    var payload = {
+      name: common.name,
+      phone: common.phone,
+      email: common.email,
+      message: msgVal,
+      website: cleanText(document.getElementById("msg-website").value),
+      "cf-turnstile-response": tsTokens.message
+    };
+
+    try {
+      var res = await fetch("/api/contact", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      var data = null;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        data = null;
+      }
+      if (res.status === 201 && data && data.ok) {
+        resetTurnstileForForm("message");
+        setFormSubmitting("message", false);
+        showSuccess("message", data.ref);
+        return;
+      }
+      var errCode = data && data.error ? data.error : "";
+      finishWithError("message", mapServerError(errCode));
+    } catch (netErr) {
+      finishWithError("message", "Network problem. Check your connection and try again.");
+    }
+  });
+
+  // 2. REQUEST A QUOTE
+  forms.quote.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (submitting.quote || tsScriptFailed || !TURNSTILE_KEY) return;
+
+    statuses.quote.textContent = "";
+    showPhotoMessage("");
+
+    var common = validateCommonFields("qt");
+    var errSvc = document.getElementById("err-qt-service");
+    var locEl = document.getElementById("qt-location");
+    var errLoc = document.getElementById("err-qt-location");
+    var msgEl = document.getElementById("qt-message");
+    var errMsg = document.getElementById("err-qt-message");
+
+    var svcVal = cleanText(qtServiceSelect.value);
+    var locVal = cleanText(locEl.value);
+    var msgVal = cleanText(msgEl.value);
+
+    var firstInvalid = common.firstInvalid;
+    var ok = common.valid;
+
+    if (!svcVal) {
+      setFieldError(qtServiceSelect, errSvc, "Please choose a service.");
+      if (!firstInvalid) firstInvalid = qtServiceSelect;
+      ok = false;
+    } else {
+      setFieldError(qtServiceSelect, errSvc, "");
+    }
+
+    if (locVal.length > 150) {
+      setFieldError(locEl, errLoc, "Location must be 150 characters or fewer.");
+      if (!firstInvalid) firstInvalid = locEl;
+      ok = false;
+    } else {
+      setFieldError(locEl, errLoc, "");
+    }
+
+    if (!msgVal) {
+      setFieldError(msgEl, errMsg, "Please describe what you need.");
+      if (!firstInvalid) firstInvalid = msgEl;
+      ok = false;
+    } else if (msgVal.length > 2000) {
+      setFieldError(msgEl, errMsg, "Description must be 2000 characters or fewer.");
+      if (!firstInvalid) firstInvalid = msgEl;
+      ok = false;
+    } else {
+      setFieldError(msgEl, errMsg, "");
+    }
+
+    if (photoEntries.length > MAX_PHOTOS) {
+      showPhotoMessage("Your files are too large. Use up to 3 photos of 5 MB each.");
+      ok = false;
+    }
+
+    if (!ok) {
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (!tsTokens.quote) {
+      statuses.quote.textContent = "Please complete the security check.";
+      return;
+    }
+
+    setFormSubmitting("quote", true);
+
+    var processedPhotos = [];
+    try {
+      for (var i = 0; i < photoEntries.length; i++) {
+        var entry = photoEntries[i];
+        if (!ALLOWED_TYPES[entry.file.type]) {
+          finishWithError("quote", "Only JPEG, PNG or WebP photos are allowed.");
+          return;
+        }
+        var finalFile = await shrinkPhotoIfNeeded(entry.file);
+        if (finalFile.size > MAX_PHOTO_BYTES) {
+          finishWithError("quote", "Your files are too large. Use up to 3 photos of 5 MB each.");
+          return;
+        }
+        processedPhotos.push(finalFile);
+      }
+    } catch (imgErr) {
+      finishWithError("quote", "Photo upload failed. Please try again.");
+      return;
+    }
+
+    var fd = new FormData();
+    fd.append("name", common.name);
+    fd.append("phone", common.phone);
+    fd.append("email", common.email);
+    fd.append("service_slug", svcVal);
+    fd.append("location", locVal);
+    fd.append("message", msgVal);
+    fd.append("website", cleanText(document.getElementById("qt-website").value));
+    fd.append("cf-turnstile-response", tsTokens.quote);
+
+    for (var p = 0; p < processedPhotos.length; p++) {
+      fd.append("photos", processedPhotos[p], processedPhotos[p].name);
+    }
+
+    try {
+      var res = await fetch("/api/quote", {
+        method: "POST",
+        credentials: "same-origin",
+        body: fd
+      });
+      var data = null;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        data = null;
+      }
+      if (res.status === 201 && data && data.ok) {
+        resetTurnstileForForm("quote");
+        setFormSubmitting("quote", false);
+        showSuccess("quote", data.ref);
+        return;
+      }
+      var errCode = data && data.error ? data.error : "";
+      finishWithError("quote", mapServerError(errCode));
+    } catch (netErr) {
+      finishWithError("quote", "Network problem. Check your connection and try again.");
+    }
+  });
+
+  // 3. BOOK A VEHICLE
+  flPickupDate.addEventListener("change", syncReturnDateMin);
+
+  forms.fleet.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (submitting.fleet || tsScriptFailed || !TURNSTILE_KEY) return;
+
+    statuses.fleet.textContent = "";
+    syncReturnDateMin();
+
+    var common = validateCommonFields("fl");
+    var needEl = document.getElementById("fl-need");
+    var errNeed = document.getElementById("err-fl-need");
+    var vehEl = document.getElementById("fl-vehicle");
+    var errVeh = document.getElementById("err-fl-vehicle");
+    var errPickDate = document.getElementById("err-fl-pickup-date");
+    var errRetDate = document.getElementById("err-fl-return-date");
+    var pickLocEl = document.getElementById("fl-pickup-loc");
+    var errPickLoc = document.getElementById("err-fl-pickup-loc");
+    var dropLocEl = document.getElementById("fl-dropoff-loc");
+    var errDropLoc = document.getElementById("err-fl-dropoff-loc");
+    var passEl = document.getElementById("fl-passengers");
+    var errPass = document.getElementById("err-fl-passengers");
+    var msgEl = document.getElementById("fl-message");
+    var errMsg = document.getElementById("err-fl-message");
+
+    var needVal = cleanText(needEl.value);
+    var vehVal = cleanText(vehEl.value);
+    var pickDateVal = cleanText(flPickupDate.value);
+    var retDateVal = cleanText(flReturnDate.value);
+    var pickLocVal = cleanText(pickLocEl.value);
+    var dropLocVal = cleanText(dropLocEl.value);
+    var passRaw = cleanText(passEl.value);
+    var msgVal = cleanText(msgEl.value);
+    var todayIso = getTodayLocalIso();
+
+    var firstInvalid = common.firstInvalid;
+    var ok = common.valid;
+
+    if (!needVal) {
+      setFieldError(needEl, errNeed, "Please choose a transport need.");
+      if (!firstInvalid) firstInvalid = needEl;
+      ok = false;
+    } else {
+      setFieldError(needEl, errNeed, "");
+    }
+
+    if (!vehVal) {
+      setFieldError(vehEl, errVeh, "Please choose a vehicle type.");
+      if (!firstInvalid) firstInvalid = vehEl;
+      ok = false;
+    } else {
+      setFieldError(vehEl, errVeh, "");
+    }
+
+    if (!pickDateVal) {
+      setFieldError(flPickupDate, errPickDate, "Please choose a pickup date.");
+      if (!firstInvalid) firstInvalid = flPickupDate;
+      ok = false;
+    } else if (pickDateVal < todayIso) {
+      setFieldError(flPickupDate, errPickDate, "Pickup date cannot be in the past.");
+      if (!firstInvalid) firstInvalid = flPickupDate;
+      ok = false;
+    } else {
+      setFieldError(flPickupDate, errPickDate, "");
+    }
+
+    if (retDateVal) {
+      if (pickDateVal && retDateVal < pickDateVal) {
+        setFieldError(flReturnDate, errRetDate, "Return date cannot be before pickup date.");
+        if (!firstInvalid) firstInvalid = flReturnDate;
+        ok = false;
+      } else if (retDateVal < todayIso) {
+        setFieldError(flReturnDate, errRetDate, "Return date cannot be in the past.");
+        if (!firstInvalid) firstInvalid = flReturnDate;
+        ok = false;
+      } else {
+        setFieldError(flReturnDate, errRetDate, "");
+      }
+    } else {
+      setFieldError(flReturnDate, errRetDate, "");
+    }
+
+    if (!pickLocVal) {
+      setFieldError(pickLocEl, errPickLoc, "Please enter a pickup location.");
+      if (!firstInvalid) firstInvalid = pickLocEl;
+      ok = false;
+    } else if (pickLocVal.length > 150) {
+      setFieldError(pickLocEl, errPickLoc, "Pickup location must be 150 characters or fewer.");
+      if (!firstInvalid) firstInvalid = pickLocEl;
+      ok = false;
+    } else {
+      setFieldError(pickLocEl, errPickLoc, "");
+    }
+
+    if (dropLocVal.length > 150) {
+      setFieldError(dropLocEl, errDropLoc, "Drop-off location must be 150 characters or fewer.");
+      if (!firstInvalid) firstInvalid = dropLocEl;
+      ok = false;
+    } else {
+      setFieldError(dropLocEl, errDropLoc, "");
+    }
+
+    var passNum = null;
+    if (passRaw) {
+      if (!/^[0-9]+$/.test(passRaw)) {
+        setFieldError(passEl, errPass, "Passengers must be a whole number from 1 to 100.");
+        if (!firstInvalid) firstInvalid = passEl;
+        ok = false;
+      } else {
+        passNum = parseInt(passRaw, 10);
+        if (passNum < 1 || passNum > 100) {
+          setFieldError(passEl, errPass, "Passengers must be between 1 and 100.");
+          if (!firstInvalid) firstInvalid = passEl;
+          ok = false;
+        } else {
+          setFieldError(passEl, errPass, "");
+        }
+      }
+    } else {
+      setFieldError(passEl, errPass, "");
+    }
+
+    if (msgVal.length > 2000) {
+      setFieldError(msgEl, errMsg, "Notes must be 2000 characters or fewer.");
+      if (!firstInvalid) firstInvalid = msgEl;
+      ok = false;
+    } else {
+      setFieldError(msgEl, errMsg, "");
+    }
+
+    if (!ok) {
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (!tsTokens.fleet) {
+      statuses.fleet.textContent = "Please complete the security check.";
+      return;
+    }
+
+    setFormSubmitting("fleet", true);
+
+    var payload = {
+      name: common.name,
+      phone: common.phone,
+      email: common.email,
+      need: needVal,
+      vehicle_type: vehVal,
+      pickup_date: pickDateVal,
+      pickup_location: pickLocVal,
+      website: cleanText(document.getElementById("fl-website").value),
+      "cf-turnstile-response": tsTokens.fleet
+    };
+
+    if (retDateVal) payload.return_date = retDateVal;
+    if (dropLocVal) payload.dropoff_location = dropLocVal;
+    if (passNum !== null) payload.passengers = passNum;
+    if (msgVal) payload.message = msgVal;
+
+    try {
+      var res = await fetch("/api/fleet", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      var data = null;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        data = null;
+      }
+      if (res.status === 201 && data && data.ok) {
+        resetTurnstileForForm("fleet");
+        setFormSubmitting("fleet", false);
+        showSuccess("fleet", data.ref);
+        return;
+      }
+      var errCode = data && data.error ? data.error : "";
+      finishWithError("fleet", mapServerError(errCode));
+    } catch (netErr) {
+      finishWithError("fleet", "Network problem. Check your connection and try again.");
+    }
+  });
+
+  // SIGNED-IN VISITOR PREFILL
+  async function loadSignedInVisitor() {
+    try {
+      var res = await fetch("/auth/me", {
+        method: "GET",
+        credentials: "same-origin"
+      });
+      if (!res.ok) return;
+      var data = await res.json();
+      if (!data || !data.authenticated) return;
+
+      var visitorName = cleanText(data.name || "");
+      var visitorEmail = cleanEmail(data.email || "");
+
+      for (var i = 0; i < FORM_KEYS.length; i++) {
+        var prefix = FORM_KEYS[i] === "message" ? "msg" : (FORM_KEYS[i] === "quote" ? "qt" : "fl");
+        var nameInput = document.getElementById(prefix + "-name");
+        var emailInput = document.getElementById(prefix + "-email");
+
+        if (visitorName && nameInput && !cleanText(nameInput.value)) {
+          nameInput.value = visitorName;
+        }
+        if (visitorEmail && emailInput && !cleanEmail(emailInput.value)) {
+          emailInput.value = visitorEmail;
+        }
+      }
+
+      if (visitorEmail) {
+        signedNote.textContent = "Signed in as " + visitorEmail;
+        signedNote.hidden = false;
+      }
+    } catch (e) {
+      // Ignore silently
+    }
+  }
+
+  // LOAD TURNSTILE SCRIPT
+  function loadTurnstileScript() {
+    if (!TURNSTILE_KEY) {
+      setTurnstileUnavailableState();
+      return;
+    }
+    var script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = function () {
+      tsScriptReady = true;
+      var activeKey = getInitialTab();
+      for (var i = 0; i < FORM_KEYS.length; i++) {
+        var k = FORM_KEYS[i];
+        if (!panels[k].hidden) {
+          activeKey = k;
+        }
+      }
+      renderTurnstileForForm(activeKey);
+    };
+    script.onerror = function () {
+      tsScriptFailed = true;
+      setTurnstileUnavailableState();
+    };
+    document.head.appendChild(script);
+  }
+
+  initDateBounds();
+  applyPresetService();
+  var initialTab = getInitialTab();
+  selectTab(initialTab, false);
+  loadSignedInVisitor();
+  loadTurnstileScript();
+})();
+</script>
+<!-- END OF PAGE -->
