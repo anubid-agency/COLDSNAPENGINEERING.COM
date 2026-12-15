@@ -563,6 +563,28 @@
       closeProject(true);
     }
   });
+
+  var pathMatch = /^\/projects\/([^\/]+)\/?$/.exec(window.location.pathname || "");
+  if (pathMatch) {
+    var decodedSlug = "";
+    try {
+      decodedSlug = decodeURIComponent(pathMatch[1]);
+    } catch (e) {
+      decodedSlug = "";
+    }
+    if (decodedSlug && Object.prototype.hasOwnProperty.call(bySlug, decodedSlug)) {
+      var matchingBtn = null;
+      for (var k = 0; k < cardBtns.length; k++) {
+        if (cardBtns[k].getAttribute("data-pj-slug") === decodedSlug) {
+          matchingBtn = cardBtns[k];
+          break;
+        }
+      }
+      if (matchingBtn) {
+        openProject(decodedSlug, matchingBtn, true);
+      }
+    }
+  }
 })();
 </script>
 <!-- END OF PAGE -->
