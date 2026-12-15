@@ -1,0 +1,456 @@
+<style>
+  /* ---------- Page Header ---------- */
+  .loc-hero {
+    background: var(--navy);
+    color: #fff;
+    padding: clamp(56px, 8vw, 96px) var(--pad) clamp(44px, 6vw, 68px);
+    border-bottom: 4px solid var(--blue);
+  }
+  .loc-hero .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+  .loc-hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    color: #fff;
+    margin: 0 0 14px;
+  }
+  .loc-hero h1 span { color: var(--blue); }
+  .loc-hero p {
+    color: #D8E2EE;
+    max-width: 680px;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* ---------- Interactive Map & Tabs ---------- */
+  .map-tabs { display: flex; gap: 0; margin-bottom: 0; }
+  .map-tab {
+    flex: 1;
+    padding: 14px 20px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    min-height: 44px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .map-tab:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .map-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .map-tab:hover:not(.active) { background: var(--line); color: var(--navy); }
+
+  .map-frame {
+    height: 420px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .map-frame .map-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 24px;
+    text-align: center;
+  }
+  .map-frame .map-fallback a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .map-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .map-address { font-size: 15px; color: var(--ink); font-weight: 600; flex: 1; min-width: 220px; }
+  .map-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- Branch Cards ---------- */
+  .branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .branch-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--navy);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .branch-card.is-featured { border-top-color: var(--blue); }
+  .branch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--blue);
+  }
+  .branch-card h2 { font-size: 24px; margin: 0; color: var(--navy); }
+  .branch-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .branch-list li { font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+  .branch-list i { color: var(--navy); margin-top: 3px; flex-shrink: 0; }
+  .branch-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 8px; }
+
+  /* ---------- Hours & Direct Contact Grid ---------- */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .info-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    padding: 24px;
+  }
+  .info-box h3 { font-size: 20px; margin: 0 0 14px; color: var(--navy); }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hours-table td { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .hours-table td:last-child { text-align: right; font-weight: 600; color: var(--ink); }
+  .hours-table tr:last-child td { border-bottom: none; }
+  .contact-lines { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); }
+  .contact-lines a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- CTA Band ---------- */
+  .cta-band {
+    background: var(--navy);
+    text-align: center;
+    padding: clamp(60px, 8vw, 96px) var(--pad);
+    color: #fff;
+  }
+  .cta-band h2 { font-size: clamp(28px, 4vw, 42px); color: #fff; margin: 0 0 16px; }
+  .cta-band p { color: #B8C5D6; max-width: 620px; margin: 0 auto 28px; }
+  .cta-band .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .fa-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 600px) {
+    .map-frame { height: 340px; }
+    .map-details { flex-direction: column; align-items: flex-start; }
+    .map-actions { width: 100%; }
+    .map-actions .btn { flex: 1; }
+  }
+</style>
+
+<!-- PAGE HEADER -->
+<section class="loc-hero" aria-labelledby="location-title">
+  <div class="wrap">
+    <span class="eyebrow"><i class="fa-solid fa-location-dot fa-ico" aria-hidden="true"></i>Kampala, Uganda</span>
+    <h1 id="location-title">Our <span>Locations</span> &amp; Map</h1>
+    <p>Visit Cold Snap Engineering Services Limited in Luzira along Old Portbell Road or in Mutungo, Kampala, or reach out for workshop and site support.</p>
+  </div>
+</section>
+
+<!-- INTERACTIVE MAP -->
+<section id="map" aria-labelledby="map-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Interactive Map</span>
+      <h2 id="map-heading">Find Us in <span>Kampala</span></h2>
+      <p>Switch between our Luzira and Mutungo locations to view the map, copy the address, or open turn-by-turn directions.</p>
+    </div>
+
+    <div class="map-tabs" role="tablist" aria-label="Office location">
+      <button type="button" class="map-tab active" role="tab" aria-selected="true" aria-controls="map-panel" id="tab-luzira" data-loc="0">
+        <i class="fa-solid fa-location-dot fa-ico" aria-hidden="true"></i>Luzira (Old Portbell Rd)
+      </button>
+      <button type="button" class="map-tab" role="tab" aria-selected="false" aria-controls="map-panel" id="tab-mutungo" data-loc="1">
+        <i class="fa-solid fa-location-dot fa-ico" aria-hidden="true"></i>Mutungo
+      </button>
+    </div>
+
+    <div id="map-panel" role="tabpanel" aria-labelledby="tab-luzira">
+      <div class="map-frame" id="mapFrame">
+        <div class="map-fallback">
+          <p>
+            <a href="https://maps.app.goo.gl/MwZUn7rgDciKoh288?g_st=iwb" id="mapExternalLink" target="_blank" rel="noopener">
+              Open Cold Snap Engineering on Google Maps
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="map-details">
+        <div class="map-address" id="mapAddress">
+          {{#if site.address_luzira}}{{site.address_luzira}}{{else}}Old Portbell Road, Luzira, Kampala, Uganda{{/if}}
+        </div>
+        <div class="map-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{urlencode site.address_luzira}}" class="btn" id="mapDirections" target="_blank" rel="noopener">
+            <i class="fa-solid fa-diamond-turn-right fa-ico" aria-hidden="true"></i>Get Directions
+          </a>
+          <a href="https://maps.app.goo.gl/MwZUn7rgDciKoh288?g_st=iwb" class="btn ghost" id="mapPinLink" target="_blank" rel="noopener">
+            <i class="fa-solid fa-map-pin fa-ico" aria-hidden="true"></i>Maps Pin
+          </a>
+          {{#if site.phone_primary_tel}}
+          <a href="{{site.phone_primary_tel}}" class="btn ghost">
+            <i class="fa-solid fa-phone fa-ico" aria-hidden="true"></i>Call {{site.phone_primary}}
+          </a>
+          {{/if}}
+          {{#if site.whatsapp_link}}
+          <a href="{{site.whatsapp_link}}" class="btn ghost" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp fa-ico" aria-hidden="true"></i>WhatsApp
+          </a>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCH DETAILS -->
+<section id="branches" style="background:var(--tint);" aria-labelledby="branches-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Offices &amp; Access</span>
+      <h2 id="branches-heading">Luzira &amp; <span>Mutungo</span></h2>
+      <p>Coordinate vehicle drop-offs, refrigeration and industrial quotes, or fleet bookings ahead of arrival.</p>
+    </div>
+
+    <div class="branches-grid">
+      <article class="branch-card is-featured">
+        <span class="branch-tag">Primary Office &amp; Maps Listing</span>
+        <h2>Luzira (Old Portbell Road)</h2>
+        <ul class="branch-list">
+          <li>
+            <i class="fa-solid fa-road" aria-hidden="true"></i>
+            <span>{{#if site.address_luzira}}{{site.address_luzira}}{{else}}Old Portbell Road, Luzira, Kampala, Uganda{{/if}}</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>P.O. Box 135931, Luzira, Mutungo, Kampala</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+            <span>Refrigeration, HVAC, industrial maintenance, vehicle/motorcycle service, and fleet coordination</span>
+          </li>
+        </ul>
+        <div class="branch-actions">
+          <button type="button" class="btn" data-select-loc="0">
+            <i class="fa-solid fa-map-location-dot fa-ico" aria-hidden="true"></i>Show on Map
+          </button>
+          <a href="/contact" class="btn ghost">Book a Visit</a>
+        </div>
+      </article>
+
+      <article class="branch-card">
+        <span class="branch-tag">Kampala Branch</span>
+        <h2>Mutungo</h2>
+        <ul class="branch-list">
+          <li>
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>{{#if site.address_mutungo}}{{site.address_mutungo}}{{else}}Mutungo, Kampala, Uganda{{/if}}</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>P.O. Box 135931, Luzira, Mutungo, Kampala</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+            <span>Call ahead on +256 778 336 419 or +256 706 698 915 before visiting</span>
+          </li>
+        </ul>
+        <div class="branch-actions">
+          <button type="button" class="btn" data-select-loc="1">
+            <i class="fa-solid fa-map-location-dot fa-ico" aria-hidden="true"></i>Show on Map
+          </button>
+          <a href="/contact" class="btn ghost">Request Quote</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & DIRECT CONTACT -->
+<section id="hours" aria-labelledby="hours-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Availability</span>
+      <h2 id="hours-heading">Operating <span>Hours</span> &amp; Contact</h2>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Working Hours</h3>
+        <table class="hours-table" aria-label="Operating hours">
+          <tbody>
+            <tr>
+              <td>Monday – Friday</td>
+              <td>7:30 AM – 9:00 PM</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>8:00 AM – 6:00 PM</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>9:00 AM – 2:00 PM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <h3>Direct Contact &amp; Postal</h3>
+        <div class="contact-lines">
+          <div>
+            <i class="fa-solid fa-phone fa-ico" aria-hidden="true"></i>
+            <a href="tel:+256778336419">+256 778 336 419</a> / <a href="tel:+256706698915">+256 706 698 915</a>
+          </div>
+          <div>
+            <i class="fa-solid fa-envelope fa-ico" aria-hidden="true"></i>
+            <a href="mailto:coldsnapengineeringug@gmail.com">coldsnapengineeringug@gmail.com</a>
+          </div>
+          <div>
+            <i class="fa-solid fa-mail-bulk fa-ico" aria-hidden="true"></i>
+            <span>P.O. Box 135931, Luzira, Mutungo</span>
+          </div>
+          <div>
+            <i class="fa-solid fa-file-shield fa-ico" aria-hidden="true"></i>
+            <span>TIN: 1041317807 (VAT Registered) &bull; <a href="/documents">View Credentials</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band" aria-labelledby="loc-cta-heading">
+  <div class="wrap">
+    <h2 id="loc-cta-heading">Need directions or a site visit?</h2>
+    <p>Send your location details or service requirements and our team will confirm availability and next steps.</p>
+    <div class="actions">
+      <a href="/contact" class="btn"><i class="fa-solid fa-file-lines fa-ico" aria-hidden="true"></i>Request a Quote</a>
+      <a href="/" class="btn ghost light"><i class="fa-solid fa-house fa-ico" aria-hidden="true"></i>Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var luziraAddr = 'Old Portbell Road, Luzira, Kampala, Uganda';
+  var mutungoAddr = 'Mutungo, Kampala, Uganda';
+
+  var LOCATIONS = [
+    {
+      name: 'Luzira',
+      address: luziraAddr,
+      pinUrl: 'https://maps.app.goo.gl/MwZUn7rgDciKoh288?g_st=iwb',
+      embed: 'https://www.google.com/maps?q=' + encodeURIComponent(luziraAddr) + '&output=embed'
+    },
+    {
+      name: 'Mutungo',
+      address: mutungoAddr,
+      pinUrl: 'https://www.google.com/maps?q=' + encodeURIComponent(mutungoAddr),
+      embed: 'https://www.google.com/maps?q=' + encodeURIComponent(mutungoAddr) + '&output=embed'
+    }
+  ];
+
+  var selected = 0;
+  var mapLoaded = false;
+  var mapFrame = document.getElementById('mapFrame');
+  var mapAddress = document.getElementById('mapAddress');
+  var mapDirections = document.getElementById('mapDirections');
+  var mapPinLink = document.getElementById('mapPinLink');
+  var tabs = document.querySelectorAll('.map-tab');
+  var branchButtons = document.querySelectorAll('[data-select-loc]');
+
+  function renderMap(index) {
+    var loc = LOCATIONS[index];
+    if (!loc || !mapFrame) return;
+    var iframe = document.createElement('iframe');
+    iframe.title = 'Map of Cold Snap Engineering - ' + loc.name;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.src = loc.embed;
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.border = '0';
+    mapFrame.innerHTML = '';
+    mapFrame.appendChild(iframe);
+    mapLoaded = true;
+  }
+
+  function selectLocation(index, scrollToMap) {
+    selected = index;
+    var loc = LOCATIONS[index];
+    if (!loc) return;
+
+    if (mapAddress) mapAddress.textContent = loc.address;
+    if (mapDirections) {
+      mapDirections.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(loc.address);
+    }
+    if (mapPinLink) {
+      mapPinLink.href = loc.pinUrl;
+    }
+
+    tabs.forEach(function (tab, i) {
+      var active = i === index;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    renderMap(index);
+
+    if (scrollToMap && mapFrame) {
+      mapFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      selectLocation(parseInt(tab.dataset.loc, 10), false);
+    });
+  });
+
+  branchButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectLocation(parseInt(btn.dataset.selectLoc, 10), true);
+    });
+  });
+
+  var mapSection = document.getElementById('map');
+  if ('IntersectionObserver' in window && mapSection) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !mapLoaded) {
+          renderMap(selected);
+          observer.disconnect();
+        }
+      });
+    }, { rootMargin: '200px' });
+    observer.observe(mapSection);
+  } else {
+    renderMap(selected);
+  }
+})();
+</script>
