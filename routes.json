@@ -149,7 +149,7 @@
     "path": "/documents",
     "template": "documents",
     "layout": "_layout",
-    "data": ["settings"],
+    "data": ["settings", "papers"],
     "title": "Legal Documentation | {{site.business_name}}",
     "description": "Registration, compliance and recommendation documents for Cold Snap Engineering Services Limited.",
     "breadcrumbs": [
