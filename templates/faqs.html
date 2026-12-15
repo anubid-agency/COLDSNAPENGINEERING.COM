@@ -1,0 +1,287 @@
+<style>
+  .faq-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 3rem 0 2.5rem;
+  }
+
+  .faq-band .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .faq-crumbs {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 1rem;
+  }
+
+  .faq-crumbs a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .faq-crumbs a:hover,
+  .faq-crumbs a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .faq-crumbs .sep {
+    margin: 0 0.4rem;
+  }
+
+  .faq-eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .faq-band h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1.15;
+    color: var(--white);
+    margin: 0 0 0.75rem;
+  }
+
+  .faq-band h1 span {
+    color: var(--blue);
+  }
+
+  .faq-lede {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 60ch;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .faq-list-section {
+    background: var(--white);
+    padding: 3rem 0 3.5rem;
+  }
+
+  .faq-list-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    background: var(--white);
+    transition: border-color 0.15s ease;
+  }
+
+  .faq:hover {
+    border-left-color: var(--blue);
+  }
+
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 56px;
+    padding: 1rem 3rem 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--blue);
+  }
+
+  .faq[open] summary::after {
+    content: "\2212";
+  }
+
+  .faq summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .faq .answer {
+    padding: 0 1.25rem 1.25rem;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .faq .answer p {
+    margin: 0 0 0.85rem;
+  }
+
+  .faq .answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  .faq .answer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0.85rem;
+  }
+
+  .faq .answer ul li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .faq .answer ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 10px;
+    height: 2px;
+    background: var(--blue);
+  }
+
+  .faq-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+  }
+
+  .faq-empty p {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+  }
+
+  .faq-help {
+    background: var(--tint);
+    padding: 3rem 0;
+  }
+
+  .faq-help .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    text-align: center;
+  }
+
+  .faq-help h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin: 0 0 0.5rem;
+  }
+
+  .faq-help p {
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .faq-help .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .faq-help .btn,
+  .faq-help .btn.ghost {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (min-width: 700px) {
+    .faq-band {
+      padding: 4rem 0 3rem;
+    }
+
+    .faq-band h1 {
+      font-size: 2.5rem;
+    }
+
+    .faq summary {
+      font-size: 1.05rem;
+      padding: 1.1rem 3.5rem 1.1rem 1.5rem;
+    }
+
+    .faq .answer {
+      padding: 0 1.5rem 1.5rem;
+    }
+  }
+</style>
+
+<section class="faq-band">
+  <div class="wrap">
+    <nav class="faq-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>FAQ</span>
+    </nav>
+    <span class="faq-eyebrow">Questions</span>
+    <h1>Frequently Asked <span>Questions</span></h1>
+    <p class="faq-lede">Quick answers about our refrigeration, engineering, vehicle and fleet services in Kampala.</p>
+  </div>
+</section>
+
+<section class="faq-list-section">
+  <div class="faq-list-wrap">
+    <div class="faq-list">
+      {{#each faqs}}
+        <details class="faq" id="{{this.slug}}"{{#if first}} open{{/if}}>
+          <summary><span class="q">{{this.heading}}</span></summary>
+          <div class="answer">{{paragraphs this.description}}</div>
+        </details>
+      {{else}}
+        <div class="faq-empty">
+          <p>Questions and answers are coming soon.</p>
+          <a class="btn" href="/contact"><span class="btn-ring"></span><span class="btn-content">Contact us</span></a>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="faq-help">
+  <div class="wrap">
+    <h2>Still have a question?</h2>
+    <p>Send us a message and we will get back to you with a clear answer.</p>
+    <div class="btn-row">
+      <a class="btn" href="/contact"><span class="btn-ring"></span><span class="btn-content">Contact us</span></a>
+      {{#if site.phone_primary_tel}}
+        <a class="btn ghost" style="position:relative;" href="{{site.phone_primary_tel}}"><span class="btn-ring"></span><span class="btn-content">Call {{site.phone_primary}}</span></a>
+      {{/if}}
+      {{#if site.whatsapp_link}}
+        <a class="btn ghost" style="position:relative;" href="{{site.whatsapp_link}}" target="_blank" rel="noopener"><span class="btn-ring"></span><span class="btn-content">WhatsApp</span></a>
+      {{/if}}
+    </div>
+  </div>
+</section>
+<!-- END OF PAGE -->
