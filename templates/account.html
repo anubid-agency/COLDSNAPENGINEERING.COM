@@ -1,0 +1,949 @@
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .acct-section {
+    background: var(--tint);
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .acct-card-wrap {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--line);
+    padding: 1px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .acct-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  }
+
+  @media (min-width: 600px) {
+    .acct-card {
+      padding: 2.5rem 2.25rem;
+    }
+  }
+
+  .acct-kicker {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.5rem;
+  }
+
+  .acct-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 0 0 0.65rem;
+    outline: none;
+  }
+
+  .acct-lead {
+    color: var(--muted);
+    font-size: 0.975rem;
+    line-height: 1.55;
+    margin: 0 0 1.5rem;
+  }
+
+  .acct-card .btn {
+    min-height: 44px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .acct-card .btn:disabled,
+  .acct-card .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn.danger {
+    background: var(--white);
+    color: #8a0f0f;
+    border: 1px solid #8a0f0f;
+  }
+
+  .btn.danger:hover,
+  .btn.danger:focus-visible {
+    background: #8a0f0f;
+    color: var(--white);
+  }
+
+  .acct-full {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .acct-check-box {
+    border: 1px solid var(--line);
+    background: var(--tint);
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .acct-check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .acct-check-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--navy);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .acct-check-note {
+    margin: 0.45rem 0 0 1.75rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .acct-status {
+    margin: 1rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: #8a0f0f;
+    min-height: 1.35em;
+  }
+
+  .acct-status.is-info {
+    color: var(--navy);
+  }
+
+  .acct-privacy {
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .acct-privacy a {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  .acct-meta {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+    margin: 1.25rem 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .acct-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    font-size: 0.94rem;
+  }
+
+  .acct-meta-label {
+    color: var(--muted);
+  }
+
+  .acct-meta-val {
+    color: var(--ink);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .acct-pref {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    background: var(--tint);
+    margin-bottom: 1.5rem;
+  }
+
+  .acct-pref-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .acct-pref-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .acct-pref-saved {
+    font-size: 0.82rem;
+    color: var(--blue);
+    font-weight: 600;
+    min-height: 1.15em;
+  }
+
+  .acct-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 64px;
+    min-width: 64px;
+    height: 44px;
+    padding: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .acct-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .acct-switch-track {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    background: #b9c3cf;
+    border: 1px solid var(--line);
+    transition: background 0.18s ease;
+    display: block;
+  }
+
+  .acct-switch[aria-checked="true"] .acct-switch-track {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .acct-switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: var(--white);
+    transition: transform 0.18s ease;
+  }
+
+  .acct-switch[aria-checked="true"] .acct-switch-thumb {
+    transform: translateX(24px);
+  }
+
+  .acct-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .acct-confirm {
+    margin-top: 1.25rem;
+    padding: 1.1rem;
+    border: 1px solid #8a0f0f;
+    background: #fdf6f6;
+  }
+
+  .acct-confirm p {
+    margin: 0 0 0.9rem;
+    color: #8a0f0f;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .acct-confirm-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .acct-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+</style>
+
+<section class="acct-section" aria-label="Account">
+  <div class="wrap">
+    <div class="acct-card-wrap">
+      <div class="acct-card">
+
+        <!-- STATE 1: LOADING -->
+        <div id="state-loading">
+          <p class="acct-kicker">{{site.business_name}}</p>
+          <h1 class="acct-title" id="heading-loading" tabindex="-1">Account</h1>
+          <p class="acct-lead" id="loading-msg" aria-live="polite">Checking your session...</p>
+          <button type="button" class="btn" id="btn-retry-session" hidden>Try again</button>
+        </div>
+
+        <!-- STATE 2: SIGNED OUT -->
+        <div id="state-signed-out" hidden>
+          <p class="acct-kicker">{{site.business_name}}</p>
+          <h1 class="acct-title" id="heading-signed-out" tabindex="-1">Sign in</h1>
+          <p class="acct-lead">An account lets you get updates from us.</p>
+
+          <div class="acct-check-box">
+            <label class="acct-check-label" for="chk-newsletter">
+              <input type="checkbox" id="chk-newsletter">
+              <span>Send me occasional updates and offers</span>
+            </label>
+            <p class="acct-check-note">Only applies to new accounts and can be changed after signing in.</p>
+          </div>
+
+          <button type="button" class="btn acct-full" id="btn-google-signin">Sign in with Google</button>
+
+          <p class="acct-status" id="status-signed-out" aria-live="polite"></p>
+
+          <p class="acct-privacy">By signing in, you agree to our <a href="/privacy">Privacy Policy</a>.</p>
+        </div>
+
+        <!-- STATE 3: CUSTOMER -->
+        <div id="state-customer" hidden>
+          <p class="acct-kicker">{{site.business_name}}</p>
+          <h1 class="acct-title" id="heading-customer" tabindex="-1">Your account</h1>
+
+          <div class="acct-meta">
+            <div class="acct-meta-row">
+              <span class="acct-meta-label">Name</span>
+              <span class="acct-meta-val" id="cust-name"></span>
+            </div>
+            <div class="acct-meta-row">
+              <span class="acct-meta-label">Email</span>
+              <span class="acct-meta-val" id="cust-email"></span>
+            </div>
+            <div class="acct-meta-row" id="cust-since-row">
+              <span class="acct-meta-label">Member since</span>
+              <span class="acct-meta-val" id="cust-since"></span>
+            </div>
+          </div>
+
+          <div class="acct-pref">
+            <div class="acct-pref-text">
+              <span class="acct-pref-title" id="lbl-newsletter-switch">Occasional updates and offers</span>
+              <span class="acct-pref-saved" id="newsletter-saved" aria-live="polite"></span>
+            </div>
+            <button
+              type="button"
+              class="acct-switch"
+              id="btn-newsletter-switch"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="lbl-newsletter-switch"
+            >
+              <span class="acct-switch-track">
+                <span class="acct-switch-thumb"></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="acct-actions">
+            <button type="button" class="btn ghost acct-full" id="btn-cust-logout" style="position:relative;">
+              <span class="btn-ring"></span>
+              <span class="btn-content">Log out</span>
+            </button>
+            <button type="button" class="btn ghost acct-full" id="btn-cust-logout-all" style="position:relative;">
+              <span class="btn-ring"></span>
+              <span class="btn-content">Log out of all devices</span>
+            </button>
+            <button type="button" class="btn danger acct-full" id="btn-open-delete">Delete account</button>
+          </div>
+
+          <div class="acct-confirm" id="delete-confirm-box" role="region" aria-label="Confirm account deletion" hidden>
+            <p>This permanently deletes your account.</p>
+            <div class="acct-confirm-btns">
+              <button type="button" class="btn danger" id="btn-confirm-delete">Yes, delete my account</button>
+              <button type="button" class="btn ghost" id="btn-cancel-delete" style="position:relative;">
+                <span class="btn-ring"></span>
+                <span class="btn-content">Cancel</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="acct-status" id="status-customer" aria-live="polite"></p>
+        </div>
+
+        <!-- STATE 4: ADMIN -->
+        <div id="state-admin" hidden>
+          <p class="acct-kicker">{{site.business_name}}</p>
+          <span class="acct-badge">Administrator</span>
+          <h1 class="acct-title" id="heading-admin" tabindex="-1">Admin account</h1>
+
+          <div class="acct-meta">
+            <div class="acct-meta-row">
+              <span class="acct-meta-label">Email</span>
+              <span class="acct-meta-val" id="admin-email"></span>
+            </div>
+            <div class="acct-meta-row">
+              <span class="acct-meta-label">Role</span>
+              <span class="acct-meta-val">Administrator</span>
+            </div>
+          </div>
+
+          <div class="acct-actions">
+            <a href="/admin" class="btn acct-full" id="btn-open-admin">Open admin</a>
+            <button type="button" class="btn ghost acct-full" id="btn-admin-logout" style="position:relative;">
+              <span class="btn-ring"></span>
+              <span class="btn-content">Log out</span>
+            </button>
+            <button type="button" class="btn ghost acct-full" id="btn-admin-logout-all" style="position:relative;">
+              <span class="btn-ring"></span>
+              <span class="btn-content">Log out of all devices</span>
+            </button>
+          </div>
+
+          <p class="acct-status" id="status-admin" aria-live="polite"></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDxxPGf0C33L6IueqdvsRs4CNNjuDob3DY",
+    authDomain: "coldsnapengineeringco.firebaseapp.com",
+    projectId: "coldsnapengineeringco",
+    appId: "1:898077516498:web:03c0466a9e1dd96209c30b"
+  };
+
+  var MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  var states = {
+    loading: document.getElementById("state-loading"),
+    signedOut: document.getElementById("state-signed-out"),
+    customer: document.getElementById("state-customer"),
+    admin: document.getElementById("state-admin")
+  };
+
+  var headings = {
+    loading: document.getElementById("heading-loading"),
+    signedOut: document.getElementById("heading-signed-out"),
+    customer: document.getElementById("heading-customer"),
+    admin: document.getElementById("heading-admin")
+  };
+
+  var loadingMsg = document.getElementById("loading-msg");
+  var btnRetrySession = document.getElementById("btn-retry-session");
+
+  var chkNewsletter = document.getElementById("chk-newsletter");
+  var btnGoogleSignin = document.getElementById("btn-google-signin");
+  var statusSignedOut = document.getElementById("status-signed-out");
+
+  var custName = document.getElementById("cust-name");
+  var custEmail = document.getElementById("cust-email");
+  var custSinceRow = document.getElementById("cust-since-row");
+  var custSince = document.getElementById("cust-since");
+  var btnNewsletterSwitch = document.getElementById("btn-newsletter-switch");
+  var newsletterSaved = document.getElementById("newsletter-saved");
+  var btnCustLogout = document.getElementById("btn-cust-logout");
+  var btnCustLogoutAll = document.getElementById("btn-cust-logout-all");
+  var btnOpenDelete = document.getElementById("btn-open-delete");
+  var deleteConfirmBox = document.getElementById("delete-confirm-box");
+  var btnConfirmDelete = document.getElementById("btn-confirm-delete");
+  var btnCancelDelete = document.getElementById("btn-cancel-delete");
+  var statusCustomer = document.getElementById("status-customer");
+
+  var adminEmail = document.getElementById("admin-email");
+  var btnAdminLogout = document.getElementById("btn-admin-logout");
+  var btnAdminLogoutAll = document.getElementById("btn-admin-logout-all");
+  var statusAdmin = document.getElementById("status-admin");
+
+  var savedTimer = null;
+  var signingIn = false;
+  var busyAction = false;
+
+  function setStatus(el, text, isInfo) {
+    if (!el) return;
+    el.textContent = text || "";
+    if (isInfo) {
+      el.classList.add("is-info");
+    } else {
+      el.classList.remove("is-info");
+    }
+  }
+
+  function clearAllStatuses() {
+    setStatus(statusSignedOut, "", false);
+    setStatus(statusCustomer, "", false);
+    setStatus(statusAdmin, "", false);
+    if (newsletterSaved) {
+      newsletterSaved.textContent = "";
+    }
+  }
+
+  function showState(name, moveFocus) {
+    var keys = Object.keys(states);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (states[key]) {
+        states[key].hidden = key !== name;
+      }
+    }
+    if (moveFocus !== false && headings[name]) {
+      headings[name].focus();
+    }
+  }
+
+  function formatMemberSince(raw) {
+    if (!raw) return "";
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return "";
+    var day = d.getUTCDate();
+    var month = MONTHS[d.getUTCMonth()];
+    var year = d.getUTCFullYear();
+    if (!month || isNaN(day) || isNaN(year)) return "";
+    return String(day) + " " + month + " " + String(year);
+  }
+
+  function getSafeNextUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var next = params.get("next");
+      if (!next || typeof next !== "string") return null;
+      if (next.charAt(0) !== "/") return null;
+      if (next.length > 1 && (next.charAt(1) === "/" || next.charAt(1) === "\\")) return null;
+      if (next.indexOf("\\") !== -1) return null;
+      if (/[\x00-\x1F\x7F]/.test(next)) return null;
+      return next;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setActionButtonsDisabled(disabled) {
+    busyAction = disabled;
+    btnNewsletterSwitch.disabled = disabled;
+    btnCustLogout.disabled = disabled;
+    btnCustLogoutAll.disabled = disabled;
+    btnOpenDelete.disabled = disabled;
+    btnConfirmDelete.disabled = disabled;
+    btnCancelDelete.disabled = disabled;
+    btnAdminLogout.disabled = disabled;
+    btnAdminLogoutAll.disabled = disabled;
+  }
+
+  function handleUnauthenticated() {
+    closeDeleteConfirm(false);
+    setActionButtonsDisabled(false);
+    clearAllStatuses();
+    showState("signedOut", true);
+    setStatus(statusSignedOut, "Your session has expired. Please sign in again.", false);
+  }
+
+  function mapFirebaseError(err) {
+    var code = err && err.code ? String(err.code) : "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      return "Sign-in cancelled.";
+    }
+    if (code === "auth/popup-blocked") {
+      return "Please allow pop-ups for this site and try again.";
+    }
+    if (code === "auth/unauthorized-domain") {
+      return "Sign-in is not available on this address. Please open https://coldsnapengineering.com and try again.";
+    }
+    if (code === "auth/network-request-failed") {
+      return "Network problem. Check your connection and try again.";
+    }
+    return "Sign-in failed. Please try again.";
+  }
+
+  function renderUser(data, redirectIfNext) {
+    clearAllStatuses();
+    closeDeleteConfirm(false);
+
+    if (!data || !data.authenticated) {
+      showState("signedOut", true);
+      return;
+    }
+
+    if (redirectIfNext) {
+      var nextUrl = getSafeNextUrl();
+      if (nextUrl) {
+        window.location.assign(nextUrl);
+        return;
+      }
+    }
+
+    if (data.role === "admin") {
+      adminEmail.textContent = data.email || "";
+      showState("admin", true);
+      return;
+    }
+
+    var displayName = data.name && String(data.name).trim() ? String(data.name).trim() : (data.email || "");
+    custName.textContent = displayName;
+    custEmail.textContent = data.email || "";
+
+    var formattedDate = formatMemberSince(data.createdAt);
+    if (formattedDate) {
+      custSince.textContent = formattedDate;
+      custSinceRow.hidden = false;
+    } else {
+      custSince.textContent = "";
+      custSinceRow.hidden = true;
+    }
+
+    btnNewsletterSwitch.setAttribute("aria-checked", data.newsletter ? "true" : "false");
+    showState("customer", true);
+  }
+
+  async function fetchSession(redirectIfNext, isInitial) {
+    if (isInitial) {
+      loadingMsg.textContent = "Checking your session...";
+      btnRetrySession.hidden = true;
+      showState("loading", false);
+    }
+
+    try {
+      var res = await fetch("/auth/me", {
+        method: "GET",
+        credentials: "same-origin"
+      });
+      if (!res.ok) {
+        throw new Error("http_" + res.status);
+      }
+      var data = await res.json();
+      renderUser(data, redirectIfNext);
+    } catch (err) {
+      loadingMsg.textContent = "Could not check your session. Check your connection and try again.";
+      btnRetrySession.hidden = false;
+      showState("loading", true);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    if (signingIn) return;
+    signingIn = true;
+    btnGoogleSignin.disabled = true;
+    setStatus(statusSignedOut, "", false);
+
+    var auth = null;
+    var firebaseApp = null;
+
+    try {
+      var modules = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js")
+      ]);
+      var appMod = modules[0];
+      var authMod = modules[1];
+
+      var existingApps = appMod.getApps ? appMod.getApps() : [];
+      firebaseApp = existingApps.length > 0 ? existingApps[0] : appMod.initializeApp(FIREBASE_CONFIG);
+      auth = authMod.getAuth(firebaseApp);
+
+      var provider = new authMod.GoogleAuthProvider();
+      var result;
+      try {
+        result = await authMod.signInWithPopup(auth, provider);
+      } catch (fbErr) {
+        setStatus(statusSignedOut, mapFirebaseError(fbErr), false);
+        return;
+      }
+
+      var idToken;
+      try {
+        idToken = await result.user.getIdToken();
+      } catch (tokenErr) {
+        setStatus(statusSignedOut, mapFirebaseError(tokenErr), false);
+        return;
+      }
+
+      var loginRes;
+      var loginBody = null;
+      try {
+        loginRes = await fetch("/auth/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            idToken: idToken,
+            newsletter: Boolean(chkNewsletter.checked)
+          })
+        });
+        try {
+          loginBody = await loginRes.json();
+        } catch (parseErr) {
+          loginBody = null;
+        }
+      } catch (netErr) {
+        setStatus(statusSignedOut, "Network problem. Check your connection and try again.", false);
+        return;
+      }
+
+      if (!loginRes.ok || !loginBody || !loginBody.ok) {
+        var errCode = loginBody && loginBody.error ? loginBody.error : "";
+        if (errCode === "forbidden") {
+          setStatus(statusSignedOut, "Please open the site at https://coldsnapengineering.com and try again.", false);
+        } else if (errCode === "invalid_token" || errCode === "invalid_body") {
+          setStatus(statusSignedOut, "Sign-in failed. Please try again.", false);
+        } else {
+          setStatus(statusSignedOut, "Something went wrong. Please try again.", false);
+        }
+        return;
+      }
+
+      await fetchSession(true, false);
+    } catch (outerErr) {
+      var msg = outerErr && outerErr.code ? mapFirebaseError(outerErr) : "Network problem. Check your connection and try again.";
+      setStatus(statusSignedOut, msg, false);
+    } finally {
+      if (auth) {
+        try {
+          await auth.signOut();
+        } catch (ignoreErr) {
+          // Ignore signOut cleanup errors
+        }
+      }
+      signingIn = false;
+      btnGoogleSignin.disabled = false;
+    }
+  }
+
+  async function handleNewsletterToggle() {
+    if (busyAction) return;
+    var prevChecked = btnNewsletterSwitch.getAttribute("aria-checked") === "true";
+    var nextChecked = !prevChecked;
+
+    btnNewsletterSwitch.setAttribute("aria-checked", nextChecked ? "true" : "false");
+    setStatus(statusCustomer, "", false);
+    if (savedTimer) {
+      clearTimeout(savedTimer);
+      savedTimer = null;
+    }
+    newsletterSaved.textContent = "";
+    setActionButtonsDisabled(true);
+
+    try {
+      var res = await fetch("/auth/me/newsletter", {
+        method: "PATCH",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          newsletter: nextChecked
+        })
+      });
+
+      var body = null;
+      try {
+        body = await res.json();
+      } catch (e) {
+        body = null;
+      }
+
+      if (body && body.error === "unauthenticated") {
+        handleUnauthenticated();
+        return;
+      }
+
+      if (!res.ok || !body || !body.ok) {
+        btnNewsletterSwitch.setAttribute("aria-checked", prevChecked ? "true" : "false");
+        if (body && body.error === "not_found") {
+          setStatus(statusCustomer, "We could not find your account.", false);
+        } else {
+          setStatus(statusCustomer, "Something went wrong. Please try again.", false);
+        }
+        return;
+      }
+
+      btnNewsletterSwitch.setAttribute("aria-checked", body.newsletter ? "true" : "false");
+      newsletterSaved.textContent = "Saved";
+      savedTimer = setTimeout(function () {
+        newsletterSaved.textContent = "";
+        savedTimer = null;
+      }, 3000);
+    } catch (netErr) {
+      btnNewsletterSwitch.setAttribute("aria-checked", prevChecked ? "true" : "false");
+      setStatus(statusCustomer, "Network problem. Check your connection and try again.", false);
+    } finally {
+      if (!states.signedOut.hidden) {
+        setActionButtonsDisabled(false);
+      } else {
+        setActionButtonsDisabled(false);
+      }
+    }
+  }
+
+  async function handleLogout(endpoint, statusEl) {
+    if (busyAction) return;
+    setStatus(statusEl, "", false);
+    setActionButtonsDisabled(true);
+
+    try {
+      var res = await fetch(endpoint, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      });
+
+      var body = null;
+      try {
+        body = await res.json();
+      } catch (e) {
+        body = null;
+      }
+
+      if (body && body.error === "unauthenticated") {
+        handleUnauthenticated();
+        return;
+      }
+
+      if (!res.ok || !body || !body.ok) {
+        setStatus(statusEl, "Something went wrong. Please try again.", false);
+        return;
+      }
+
+      closeDeleteConfirm(false);
+      clearAllStatuses();
+      showState("signedOut", true);
+    } catch (netErr) {
+      setStatus(statusEl, "Network problem. Check your connection and try again.", false);
+    } finally {
+      setActionButtonsDisabled(false);
+    }
+  }
+
+  function openDeleteConfirm() {
+    if (busyAction) return;
+    deleteConfirmBox.hidden = false;
+    btnOpenDelete.setAttribute("aria-expanded", "true");
+    btnCancelDelete.focus();
+  }
+
+  function closeDeleteConfirm(returnFocus) {
+    deleteConfirmBox.hidden = true;
+    btnOpenDelete.setAttribute("aria-expanded", "false");
+    if (returnFocus) {
+      btnOpenDelete.focus();
+    }
+  }
+
+  async function handleDeleteAccount() {
+    if (busyAction) return;
+    setStatus(statusCustomer, "", false);
+    setActionButtonsDisabled(true);
+
+    try {
+      var res = await fetch("/auth/me", {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      });
+
+      var body = null;
+      try {
+        body = await res.json();
+      } catch (e) {
+        body = null;
+      }
+
+      if (body && body.error === "unauthenticated") {
+        handleUnauthenticated();
+        return;
+      }
+
+      if (!res.ok || !body || !body.ok) {
+        setStatus(statusCustomer, "Something went wrong. Please try again.", false);
+        return;
+      }
+
+      closeDeleteConfirm(false);
+      clearAllStatuses();
+      showState("signedOut", true);
+      setStatus(statusSignedOut, "Your account has been deleted.", true);
+    } catch (netErr) {
+      setStatus(statusCustomer, "Network problem. Check your connection and try again.", false);
+    } finally {
+      setActionButtonsDisabled(false);
+    }
+  }
+
+  btnRetrySession.addEventListener("click", function () {
+    fetchSession(false, true);
+  });
+
+  btnGoogleSignin.addEventListener("click", handleGoogleSignIn);
+
+  btnNewsletterSwitch.addEventListener("click", handleNewsletterToggle);
+
+  btnCustLogout.addEventListener("click", function () {
+    handleLogout("/auth/logout", statusCustomer);
+  });
+
+  btnCustLogoutAll.addEventListener("click", function () {
+    handleLogout("/auth/logout-all", statusCustomer);
+  });
+
+  btnAdminLogout.addEventListener("click", function () {
+    handleLogout("/auth/logout", statusAdmin);
+  });
+
+  btnAdminLogoutAll.addEventListener("click", function () {
+    handleLogout("/auth/logout-all", statusAdmin);
+  });
+
+  btnOpenDelete.addEventListener("click", openDeleteConfirm);
+
+  btnCancelDelete.addEventListener("click", function () {
+    closeDeleteConfirm(true);
+  });
+
+  btnConfirmDelete.addEventListener("click", handleDeleteAccount);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !deleteConfirmBox.hidden && !busyAction) {
+      e.preventDefault();
+      closeDeleteConfirm(true);
+    }
+  });
+
+  fetchSession(false, true);
+})();
+</script>
