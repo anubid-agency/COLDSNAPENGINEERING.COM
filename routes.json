@@ -42,24 +42,10 @@
     "sitemap": { "list": "service_pages" }
   },
   {
-    "path": "/projects",
+    "path": "/projects/:slug",
     "template": "projects",
     "layout": "_layout",
-    "data": ["settings", "projects_all"],
-    "title": "Projects | {{site.business_name}}",
-    "description": "Completed and ongoing engineering, logistics, and fleet projects by Cold Snap Engineering Services Limited.",
-    "breadcrumbs": [
-      { "name": "Home", "path": "/" },
-      { "name": "Projects", "path": "/projects" }
-    ],
-    "jsonld": ["organization", "breadcrumb"],
-    "sitemap": { "static": true }
-  },
-  {
-    "path": "/projects/:slug",
-    "template": "project",
-    "layout": "_layout",
-    "data": ["settings", "project"],
+    "data": ["settings", "projects_all", "project"],
     "notFoundIfMissing": "project",
     "title": "{{project.heading}} | {{site.business_name}}",
     "description": "{{project.description}}",
