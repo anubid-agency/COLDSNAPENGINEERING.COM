@@ -3,7 +3,7 @@
     "path": "/",
     "template": "home",
     "layout": "_layout",
-    "data": ["settings", "home_services", "projects_latest", "projects_all", "endorsements", "articles_latest", "faqs"],
+    "data": ["settings", "home_services", "projects_latest", "projects_all", "endorsements", "articles_latest", "faqs", "vacancies_open_count"],
     "title": "Cold Snap Engineering | Refrigeration, AC, Fleet and Repairs in Kampala",
     "description": "Cold Snap Engineering Services Limited: refrigeration, air-conditioning, industrial engineering, vehicle and motorcycle repair, and transport and fleet services in Kampala, Uganda.",
     "og_image": "{{site.og_image}}",
