@@ -980,6 +980,12 @@
         <span class="btn-ring"></span>
         <span class="btn-content"><i class="fa-solid fa-gears fa-ico" aria-hidden="true"></i>Our Services</span>
       </a>
+      {{#if vacancies_open_count}}
+      <a href="/careers" class="btn ghost light" style="position:relative;">
+        <span class="btn-ring"></span>
+        <span class="btn-content"><i class="fa-solid fa-briefcase fa-ico" aria-hidden="true"></i>We're hiring</span>
+      </a>
+      {{/if}}
     </div>
   </div>
 
@@ -1342,6 +1348,12 @@
         <span class="btn-content"><i class="fa-brands fa-whatsapp fa-ico" aria-hidden="true"></i>WhatsApp</span>
       </a>
       {{/if}}
+      {{#if vacancies_open_count}}
+      <a href="/careers" class="btn ghost light" style="position:relative;">
+        <span class="btn-ring"></span>
+        <span class="btn-content"><i class="fa-solid fa-briefcase fa-ico" aria-hidden="true"></i>We're hiring</span>
+      </a>
+      {{/if}}
     </div>
   </div>
 </section>
@@ -1668,4 +1680,4 @@
     });
   });
 })();
-                                      </script>
+                </script>
