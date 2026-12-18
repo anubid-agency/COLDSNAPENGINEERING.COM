@@ -1,0 +1,724 @@
+<style>
+  .vacancy-page {
+    padding: clamp(48px, 7vw, 84px) var(--pad) clamp(60px, 8vw, 100px);
+    background: var(--white);
+  }
+  .vacancy-page .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .vacancy-page .section-head {
+    margin-bottom: 28px;
+  }
+  .vacancy-page .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .vacancy-page h1 {
+    font-size: clamp(28px, 4.5vw, 44px);
+    color: var(--navy);
+    margin: 0 0 12px;
+    line-height: 1.1;
+  }
+  .vacancy-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .vacancy-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vacancy-meta i {
+    color: var(--blue);
+  }
+  .vacancy-desc {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0 0 32px;
+  }
+  .vacancy-desc p { margin: 0 0 12px; }
+  .vacancy-desc p:last-child { margin-bottom: 0; }
+  .vacancy-desc ul { margin: 0 0 12px; padding-left: 0; list-style: none; }
+  .vacancy-desc ul li {
+    position: relative;
+    padding: 4px 0 4px 18px;
+  }
+  .vacancy-desc ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 8px;
+    height: 1px;
+    background: var(--blue);
+  }
+  .vacancy-desc strong { color: var(--ink); }
+
+  .apply-panel {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    padding: clamp(22px, 3vw, 32px);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .apply-panel h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--navy);
+    margin: 0 0 6px;
+  }
+  .apply-panel .apply-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 22px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 700px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid .field--full { grid-column: 1 / -1; }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+  }
+  .field label .req {
+    color: var(--blue);
+    margin-left: 3px;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field input[type="number"],
+  .field input[type="date"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+  }
+  .field textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+  }
+  .field input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--white);
+    border: 1px dashed var(--line);
+    color: var(--ink);
+    box-sizing: border-box;
+  }
+  .field .hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .field--checkbox {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .field--checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+  }
+  .field--checkbox label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .field-error {
+    font-size: 12px;
+    font-weight: 600;
+    color: #B42318;
+    line-height: 1.35;
+    min-height: 0;
+  }
+  .field.has-error input,
+  .field.has-error select,
+  .field.has-error textarea {
+    border-color: #B42318;
+    box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.1);
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .form-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .form-actions .btn {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .form-actions .btn[disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .form-status {
+    font-size: 14px;
+    font-weight: 600;
+    color: #B42318;
+    min-height: 20px;
+    flex: 1 1 100%;
+  }
+  .form-status.is-ok {
+    color: var(--navy);
+  }
+
+  .turnstile-wrap {
+    margin-top: 4px;
+    min-height: 65px;
+  }
+
+  .success-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    padding: clamp(24px, 3vw, 34px);
+    text-align: center;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .success-panel .success-ico {
+    font-size: 38px;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .success-panel h3 {
+    font-size: clamp(22px, 3vw, 28px);
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .success-panel p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .success-panel .ref {
+    display: inline-block;
+    margin: 12px 0 20px;
+    padding: 8px 16px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+  }
+
+  .vacancy-closed-note {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    padding: 24px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--navy); }
+
+  .empty-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    padding: 24px 0;
+  }
+  .fa-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+</style>
+
+<section class="vacancy-page" aria-labelledby="vacancy-heading">
+  <div class="wrap">
+    {{#if vacancy}}
+    <div class="section-head">
+      <span class="eyebrow">Careers</span>
+      <h1 id="vacancy-heading">{{vacancy.title}}</h1>
+      <div class="vacancy-meta">
+        {{#if vacancy.location}}
+        <span><i class="fa-solid fa-location-dot fa-ico" aria-hidden="true"></i>{{vacancy.location}}</span>
+        {{/if}}
+        {{#if vacancy.deadline}}
+        <span><i class="fa-solid fa-calendar-day fa-ico" aria-hidden="true"></i>Apply by {{date vacancy.deadline "d MMM yyyy"}}</span>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="vacancy-desc">
+      {{paragraphs vacancy.description}}
+    </div>
+
+    <div class="apply-panel" id="applyPanel">
+      <h2>Apply now</h2>
+      <p class="apply-sub">Fill in the details below and we'll get back to you.</p>
+
+      {{#if turnstile_site_key}}
+      <form id="applyForm" novalidate enctype="multipart/form-data">
+        <input type="hidden" name="vacancy_slug" value="{{vacancy.slug}}">
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name<span class="req">*</span></label>
+            <input type="text" id="name" name="name" maxlength="100" required autocomplete="name">
+            <div class="field-error" data-error-for="name"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email<span class="req">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <div class="field-error" data-error-for="email"></div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+            <div class="field-error" data-error-for="phone"></div>
+          </div>
+
+          {{#each vacancy.fields}}
+          <div class="field{{#if this.is_textarea}} field--full{{/if}}{{#if this.is_checkbox}} field--checkbox{{/if}}{{#if this.is_file}} field--full{{/if}}{{#if this.is_image}} field--full{{/if}}" data-field="{{this.input_name}}">
+            {{#if this.is_checkbox}}
+            <input type="checkbox" id="{{this.input_name}}" name="{{this.input_name}}" value="true"{{#if this.required}} required{{/if}}>
+            <label for="{{this.input_name}}">{{this.label}}{{#if this.required}}<span class="req">*</span>{{/if}}</label>
+            <div class="field-error" data-error-for="{{this.input_name}}"></div>
+            {{else}}
+            <label for="{{this.input_name}}">{{this.label}}{{#if this.required}}<span class="req">*</span>{{/if}}</label>
+
+            {{#if this.is_textarea}}
+            <textarea id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.max_length}} maxlength="{{this.max_length}}"{{/if}}{{#if this.required}} required{{/if}}></textarea>
+            {{/if}}
+
+            {{#if this.is_text}}
+            <input type="text" id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.max_length}} maxlength="{{this.max_length}}"{{/if}}{{#if this.required}} required{{/if}}>
+            {{/if}}
+
+            {{#if this.is_number}}
+            <input type="number" step="any" id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.min_value}} min="{{this.min_value}}"{{/if}}{{#if this.max_value}} max="{{this.max_value}}"{{/if}}{{#if this.required}} required{{/if}}>
+            {{#if this.min_value}}
+            {{#if this.max_value}}
+            <div class="hint">Between {{this.min_value}} and {{this.max_value}}</div>
+            {{/if}}
+            {{/if}}
+            {{/if}}
+
+            {{#if this.is_email}}
+            <input type="email" id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.max_length}} maxlength="{{this.max_length}}"{{/if}}{{#if this.required}} required{{/if}}>
+            {{/if}}
+
+            {{#if this.is_phone}}
+            <input type="tel" id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.max_length}} maxlength="{{this.max_length}}"{{/if}}{{#if this.required}} required{{/if}}>
+            {{/if}}
+
+            {{#if this.is_date}}
+            <input type="date" id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.required}} required{{/if}}>
+            {{/if}}
+
+            {{#if this.is_select}}
+            <select id="{{this.input_name}}" name="{{this.input_name}}"{{#if this.required}} required{{/if}}>
+              <option value="">Select...</option>
+              {{#each this.options}}
+              <option value="{{this}}">{{this}}</option>
+              {{/each}}
+            </select>
+            {{/if}}
+
+            {{#if this.is_file}}
+            <input type="file" id="{{this.input_name}}" name="{{this.input_name}}" accept="{{this.accept}}" data-max-mb="{{this.max_file_mb}}"{{#if this.required}} required{{/if}}>
+            <div class="hint">Max {{this.max_file_mb}} MB</div>
+            {{/if}}
+
+            {{#if this.is_image}}
+            <input type="file" id="{{this.input_name}}" name="{{this.input_name}}" accept="{{this.accept}}" data-max-mb="{{this.max_file_mb}}"{{#if this.required}} required{{/if}}>
+            <div class="hint">Max {{this.max_file_mb}} MB</div>
+            {{/if}}
+
+            <div class="field-error" data-error-for="{{this.input_name}}"></div>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+
+        <div class="turnstile-wrap">
+          <div class="cf-turnstile" data-sitekey="{{turnstile_site_key}}"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn" id="applySubmit">
+            <i class="fa-solid fa-paper-plane fa-ico" aria-hidden="true"></i>Submit application
+          </button>
+          <div class="form-status" id="formStatus" aria-live="polite" role="status"></div>
+        </div>
+      </form>
+
+      <div class="success-panel" id="successPanel" hidden>
+        <i class="fa-solid fa-circle-check success-ico" aria-hidden="true"></i>
+        <h3>Application received</h3>
+        <p>Thank you for applying. We'll review your application and be in touch.</p>
+        <div class="ref" id="refCode"></div>
+        <p><a href="/careers" class="back-link"><i class="fa-solid fa-arrow-left fa-ico" aria-hidden="true"></i>Back to all vacancies</a></p>
+      </div>
+      {{else}}
+      <div class="vacancy-closed-note">
+        Applications are temporarily unavailable. Please try again later.
+      </div>
+      {{/if}}
+    </div>
+
+    <p><a href="/careers" class="back-link"><i class="fa-solid fa-arrow-left fa-ico" aria-hidden="true"></i>Back to all vacancies</a></p>
+
+    {{else}}
+    <p class="empty-note">This vacancy could not be found.</p>
+    <p><a href="/careers" class="back-link"><i class="fa-solid fa-arrow-left fa-ico" aria-hidden="true"></i>Back to all vacancies</a></p>
+    {{/if}}
+  </div>
+</section>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function () {
+  var form = document.getElementById('applyForm');
+  if (!form) return;
+
+  var submitBtn = document.getElementById('applySubmit');
+  var statusEl = document.getElementById('formStatus');
+  var successPanel = document.getElementById('successPanel');
+  var refEl = document.getElementById('refCode');
+
+  function clearErrors() {
+    var errs = form.querySelectorAll('.field-error');
+    for (var i = 0; i < errs.length; i++) {
+      errs[i].textContent = '';
+    }
+    var bad = form.querySelectorAll('.field.has-error');
+    for (var j = 0; j < bad.length; j++) {
+      bad[j].classList.remove('has-error');
+    }
+  }
+
+  function showFieldError(name, msg) {
+    var errEl = form.querySelector('[data-error-for="' + name + '"]');
+    if (errEl) errEl.textContent = msg;
+    var fieldEl = form.querySelector('[data-field="' + name + '"]');
+    if (fieldEl) fieldEl.classList.add('has-error');
+    var input = form.querySelector('[name="' + name + '"]');
+    if (input) {
+      var wrap = input.closest('.field');
+      if (wrap) wrap.classList.add('has-error');
+    }
+  }
+
+  function isEmailValid(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function extOf(name) {
+    var idx = name.lastIndexOf('.');
+    if (idx < 0) return '';
+    return name.slice(idx + 1).toLowerCase();
+  }
+
+  function acceptMatch(file, accept) {
+    if (!accept) return true;
+    var parts = accept.split(',');
+    var fname = file.name.toLowerCase();
+    var fext = extOf(fname);
+    var mtype = (file.type || '').toLowerCase();
+
+    for (var i = 0; i < parts.length; i++) {
+      var raw = parts[i].trim().toLowerCase();
+      if (!raw) continue;
+      if (raw.charAt(0) === '.') {
+        if (fext === raw.slice(1)) return true;
+      } else if (raw.indexOf('/*') > -1) {
+        var prefix = raw.slice(0, raw.indexOf('/') + 1);
+        if (mtype.indexOf(prefix) === 0) return true;
+      } else {
+        if (mtype === raw) return true;
+      }
+    }
+    return false;
+  }
+
+  function validateFile(input) {
+    var maxMb = parseFloat(input.getAttribute('data-max-mb') || '0');
+    var accept = input.getAttribute('accept') || '';
+    var files = input.files;
+
+    if (!files || !files.length) {
+      if (input.required) return 'This field is required.';
+      return '';
+    }
+
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (maxMb > 0 && f.size > maxMb * 1024 * 1024) {
+        return 'File is larger than the ' + maxMb + ' MB limit.';
+      }
+      if (accept && !acceptMatch(f, accept)) {
+        return 'File type is not allowed. Accepted: ' + accept;
+      }
+    }
+    return '';
+  }
+
+  function validate() {
+    var ok = true;
+
+    var nameEl = form.querySelector('[name="name"]');
+    if (!nameEl.value.trim()) {
+      showFieldError('name', 'Please enter your name.');
+      ok = false;
+    } else if (nameEl.value.length > 100) {
+      showFieldError('name', 'Name must be 100 characters or fewer.');
+      ok = false;
+    }
+
+    var emailEl = form.querySelector('[name="email"]');
+    if (!emailEl.value.trim()) {
+      showFieldError('email', 'Please enter your email.');
+      ok = false;
+    } else if (!isEmailValid(emailEl.value.trim())) {
+      showFieldError('email', 'Please enter a valid email address.');
+      ok = false;
+    }
+
+    var fields = form.querySelectorAll('[data-field]');
+    for (var i = 0; i < fields.length; i++) {
+      var block = fields[i];
+      var fieldName = block.getAttribute('data-field');
+      var input = block.querySelector('[name="' + fieldName + '"]');
+      if (!input) continue;
+
+      if (input.type === 'file') {
+        var fmsg = validateFile(input);
+        if (fmsg) {
+          showFieldError(fieldName, fmsg);
+          ok = false;
+        }
+        continue;
+      }
+
+      if (input.type === 'checkbox') {
+        if (input.required && !input.checked) {
+          showFieldError(fieldName, 'Please tick this box to continue.');
+          ok = false;
+        }
+        continue;
+      }
+
+      var val = (input.value || '').trim();
+
+      if (input.required && !val) {
+        showFieldError(fieldName, 'This field is required.');
+        ok = false;
+        continue;
+      }
+
+      if (!val) continue;
+
+      if (input.type === 'email' && !isEmailValid(val)) {
+        showFieldError(fieldName, 'Please enter a valid email address.');
+        ok = false;
+        continue;
+      }
+
+      var minA = input.getAttribute('min');
+      var maxA = input.getAttribute('max');
+      if (input.type === 'number') {
+        var num = parseFloat(val);
+        if (isNaN(num)) {
+          showFieldError(fieldName, 'Please enter a number.');
+          ok = false;
+          continue;
+        }
+        if (minA !== null && minA !== '' && num < parseFloat(minA)) {
+          showFieldError(fieldName, 'Value must be at least ' + minA + '.');
+          ok = false;
+          continue;
+        }
+        if (maxA !== null && maxA !== '' && num > parseFloat(maxA)) {
+          showFieldError(fieldName, 'Value must be at most ' + maxA + '.');
+          ok = false;
+          continue;
+        }
+      }
+
+      var maxLen = input.getAttribute('maxlength');
+      if (maxLen && val.length > parseInt(maxLen, 10)) {
+        showFieldError(fieldName, 'Must be ' + maxLen + ' characters or fewer.');
+        ok = false;
+      }
+    }
+
+    return ok;
+  }
+
+  function buildFormData() {
+    var fd = new FormData(form);
+
+    var boxes = form.querySelectorAll('input[type="checkbox"]');
+    for (var i = 0; i < boxes.length; i++) {
+      if (!boxes[i].checked) {
+        fd.delete(boxes[i].name);
+      }
+    }
+
+    var files = form.querySelectorAll('input[type="file"]');
+    for (var j = 0; j < files.length; j++) {
+      if (!files[j].files || !files[j].files.length) {
+        fd.delete(files[j].name);
+      }
+    }
+
+    return fd;
+  }
+
+  function setStatus(msg, ok) {
+    statusEl.textContent = msg || '';
+    statusEl.classList.toggle('is-ok', !!ok);
+  }
+
+  function errorMessage(code) {
+    if (code === 'invalid_body') return 'Please check the form values and try again.';
+    if (code === 'too_large') return 'A file or the whole upload is too large.';
+    if (code === 'bad_cv_type') return 'One of the files is not an allowed type. Check the accepted formats.';
+    if (code === 'vacancy_closed') return 'This vacancy is now closed.';
+    if (code === 'rate_limited') return 'Too many attempts, or you already applied for this vacancy recently. Try again later.';
+    if (code === 'captcha_failed') return 'Verification failed. Please try again.';
+    return 'Something went wrong. Please try again.';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+    setStatus('');
+
+    if (!validate()) {
+      setStatus('Please fix the highlighted fields and try again.', false);
+      return;
+    }
+
+    var fd = buildFormData();
+
+    submitBtn.disabled = true;
+    var originalHtml = submitBtn.innerHTML;
+    submitBtn.textContent = 'Submitting...';
+
+    fetch('/api/apply', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin'
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { res: res, data: data };
+        });
+      })
+      .then(function (out) {
+        var res = out.res;
+        var data = out.data || {};
+
+        if (res.status === 201 && data.ok) {
+          form.hidden = true;
+          if (successPanel) {
+            if (refEl) refEl.textContent = data.ref || '';
+            successPanel.hidden = false;
+          }
+          return;
+        }
+
+        var code = data.error || 'internal_error';
+        setStatus(errorMessage(code), false);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          try { window.turnstile.reset(); } catch (err) {}
+        }
+      })
+      .catch(function () {
+        setStatus('Something went wrong. Please try again.', false);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          try { window.turnstile.reset(); } catch (err) {}
+        }
+      });
+  });
+})();
+                                                                            </script>
