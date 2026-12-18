@@ -1,4 +1,3 @@
-
 [
   {
     "path": "/",
@@ -83,6 +82,36 @@
     ],
     "jsonld": ["organization", "breadcrumb"],
     "sitemap": { "static": true }
+  },
+  {
+    "path": "/careers",
+    "template": "careers",
+    "layout": "_layout",
+    "data": ["settings", "vacancies_open"],
+    "title": "Careers | {{site.business_name}}",
+    "description": "Current job vacancies at Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Careers", "path": "/careers" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/careers/:slug",
+    "template": "vacancy",
+    "layout": "_layout",
+    "data": ["settings", "vacancy"],
+    "notFoundIfMissing": "vacancy",
+    "title": "{{vacancy.title}} | {{site.business_name}}",
+    "description": "Apply for {{vacancy.title}} at Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Careers", "path": "/careers" },
+      { "name": "{{vacancy.title}}", "path": "{{vacancy.url}}" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "list": "vacancy_pages" }
   },
   {
     "path": "/documents",
