@@ -1,0 +1,220 @@
+<style>
+  .careers-page {
+    padding: clamp(48px, 7vw, 84px) var(--pad) clamp(60px, 8vw, 100px);
+    background: var(--white);
+  }
+  .careers-page .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .careers-page .section-head {
+    margin-bottom: 32px;
+  }
+  .careers-page .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .careers-page h1 {
+    font-size: clamp(28px, 4.5vw, 44px);
+    color: var(--navy);
+    margin: 0 0 12px;
+    line-height: 1.1;
+  }
+  .careers-page .careers-intro {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .careers-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 760px) {
+    .careers-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .careers-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    padding: clamp(22px, 3vw, 30px);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .careers-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(10, 30, 67, 0.08);
+  }
+  .careers-card h2,
+  .careers-card h3 {
+    font-size: clamp(20px, 2.4vw, 24px);
+    color: var(--navy);
+    margin: 0 0 10px;
+    line-height: 1.2;
+  }
+  .careers-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .careers-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .careers-meta i {
+    color: var(--blue);
+    font-size: 13px;
+  }
+  .careers-summary {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 20px;
+  }
+  .careers-card .careers-cta {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .careers-card .careers-cta .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .careers-card .careers-cta .btn i {
+    transition: transform 0.2s;
+  }
+  .careers-card:hover .careers-cta .btn i {
+    transform: translateX(4px);
+  }
+
+  .careers-empty {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    padding: clamp(28px, 4vw, 40px);
+    text-align: center;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .careers-empty .careers-empty-ico {
+    font-size: 34px;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .careers-empty p {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 0 0 20px;
+    line-height: 1.6;
+  }
+  .careers-empty .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .careers-note {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .careers-note p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .careers-note .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .fa-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+</style>
+
+<section class="careers-page" aria-labelledby="careers-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Careers</span>
+      <h1 id="careers-heading">Join our team</h1>
+      <p class="careers-intro">Explore our current openings and apply online.</p>
+    </div>
+
+    {{#each vacancies_open}}
+    <div class="careers-grid">
+      {{#each vacancies_open}}
+      <article class="careers-card">
+        <h2>{{this.title}}</h2>
+        <div class="careers-meta">
+          {{#if this.location}}
+          <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{this.location}}</span>
+          {{/if}}
+          {{#if this.deadline}}
+          <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i>Apply by {{date this.deadline "d MMM yyyy"}}</span>
+          {{/if}}
+        </div>
+        {{#if this.description}}
+        <p class="careers-summary">{{excerpt this.description 160}}</p>
+        {{/if}}
+        <div class="careers-cta">
+          <a href="{{this.url}}" class="btn">
+            <i class="fa-solid fa-arrow-right fa-ico" aria-hidden="true"></i>View and apply
+          </a>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    {{else}}
+    <div class="careers-empty">
+      <i class="fa-solid fa-briefcase careers-empty-ico" aria-hidden="true"></i>
+      <p>There are no open vacancies right now. Please check back soon.</p>
+      <a href="/" class="btn ghost" style="position:relative;">
+        <span class="btn-ring"></span>
+        <span class="btn-content"><i class="fa-solid fa-house fa-ico" aria-hidden="true"></i>Back to home</span>
+      </a>
+    </div>
+    {{/each}}
+
+    {{#if vacancies_open}}
+    <div class="careers-note">
+      <p>Don't see a role that fits? Send us a message.</p>
+      <a href="/contact" class="btn ghost" style="position:relative;">
+        <span class="btn-ring"></span>
+        <span class="btn-content"><i class="fa-solid fa-envelope fa-ico" aria-hidden="true"></i>Contact us</span>
+      </a>
+    </div>
+    {{/if}}
+  </div>
+</section>
