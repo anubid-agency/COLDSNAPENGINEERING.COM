@@ -3,25 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cold Snap Engineering Services | HVAC &amp; Industrial Engineering</title>
-  <meta name="description" content="Cold Snap Engineering Services provides reliable refrigeration, HVAC, and industrial engineering solutions.">
-  <meta name="keywords" content="Cold Snap Engineering Services, HVAC, refrigeration, industrial engineering, maintenance, repairs">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <meta name="keywords" content="Cold Snap Engineering Services, industrial engineering, machinery maintenance, vehicle repair, motorcycle repair, Kampala, Uganda">
+{{#if page.noindex}}
+  <meta name="robots" content="noindex, nofollow">
+{{else}}
   <meta name="robots" content="index, follow, max-image-preview:large">
+{{/if}}
   <meta name="theme-color" content="#0A1E43">
   <meta name="google-site-verification" content="we8caZSsYB7hnp4cmQ8BcAY87x7wRsVZA4uR3deTtuA" />
-  <link rel="canonical" href="https://coldsnapengineering.com/">
+  <link rel="canonical" href="{{page.canonical}}">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cold Snap Engineering Services">
-  <meta property="og:title" content="Cold Snap Engineering Services | HVAC &amp; Industrial Engineering">
-  <meta property="og:description" content="Cold Snap Engineering Services provides reliable refrigeration, HVAC, and industrial engineering solutions.">
-  <meta property="og:url" content="https://coldsnapengineering.com/">
-  <meta property="og:image" content="https://coldsnapengineering.com/assets/og.png">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.canonical}}">
+{{#if page.og_image}}
+  <meta property="og:image" content="{{img page.og_image 1200}}">
+{{/if}}
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cold Snap Engineering Services | HVAC &amp; Industrial Engineering">
-  <meta name="twitter:description" content="Cold Snap Engineering Services provides reliable refrigeration, HVAC, and industrial engineering solutions.">
-  <meta name="twitter:image" content="https://coldsnapengineering.com/assets/og.png">
+  <meta name="twitter:title" content="{{page.title}}">
+  <meta name="twitter:description" content="{{page.description}}">
+{{#if page.og_image}}
+  <meta name="twitter:image" content="{{img page.og_image 1200}}">
+{{/if}}
 
   <link rel="icon" href="/assets/logo.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/logo.png">
