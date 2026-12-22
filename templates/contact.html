@@ -352,6 +352,45 @@
     color: var(--ink);
     line-height: 1.5;
   }
+
+  .ct-email-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .ct-email-entry {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    padding: 0.75rem 0.9rem;
+  }
+
+  .ct-email-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .ct-email-link:hover,
+  .ct-email-link:focus-visible {
+    color: var(--blue);
+  }
+
+  .ct-email-desc {
+    margin: 0.1rem 0 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
 </style>
 
 <section class="ct-section" aria-label="Contact">
@@ -663,12 +702,23 @@
             </div>
             {{/if}}
 
-            {{#if site.email_support}}
             <div class="ct-reach-item">
               <span class="ct-reach-label">Email</span>
-              <a href="mailto:{{site.email_support}}" class="ct-reach-link">{{site.email_support}}</a>
+              <div class="ct-email-list">
+                <div class="ct-email-entry">
+                  <a href="mailto:info@coldsnapengineering.com" class="ct-email-link">info@coldsnapengineering.com</a>
+                  <p class="ct-email-desc">General questions about the company and our services.</p>
+                </div>
+                <div class="ct-email-entry">
+                  <a href="mailto:support@coldsnapengineering.com" class="ct-email-link">support@coldsnapengineering.com</a>
+                  <p class="ct-email-desc">Help with ongoing work, repairs, complaints or follow-ups.</p>
+                </div>
+                <div class="ct-email-entry">
+                  <a href="mailto:quotes@coldsnapengineering.com" class="ct-email-link">quotes@coldsnapengineering.com</a>
+                  <p class="ct-email-desc">Requests for quotations, including fleet enquiries. Please include your name, phone number, location and the service needed.</p>
+                </div>
+              </div>
             </div>
-            {{/if}}
 
             {{#if site.address_luzira}}
             <div class="ct-reach-item">
