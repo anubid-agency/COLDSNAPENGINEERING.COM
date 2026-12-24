@@ -11,6 +11,37 @@
     "sitemap": { "static": true }
   },
   {
+    "path": "/services",
+    "template": "services",
+    "layout": "_layout",
+    "data": ["settings", "services_tree"],
+    "title": "Services | {{site.business_name}}",
+    "description": "Services offered by Cold Snap Engineering Services Limited.",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Services", "path": "/services" }
+    ],
+    "jsonld": ["organization", "breadcrumb"],
+    "sitemap": { "static": true }
+  },
+  {
+    "path": "/services/:slug",
+    "template": "service",
+    "layout": "_layout",
+    "data": ["settings", "service"],
+    "notFoundIfMissing": "service",
+    "title": "{{service.heading}} | {{site.business_name}}",
+    "description": "{{service.description}}",
+    "og_image": "{{service.image.public_id}}",
+    "breadcrumbs": [
+      { "name": "Home", "path": "/" },
+      { "name": "Services", "path": "/services" },
+      { "name": "{{service.heading}}", "path": "{{service.url}}" }
+    ],
+    "jsonld": ["organization", "service", "breadcrumb"],
+    "sitemap": { "list": "service_pages" }
+  },
+  {
     "path": "/projects/:slug",
     "template": "projects",
     "layout": "_layout",
