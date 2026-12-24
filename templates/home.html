@@ -1206,6 +1206,7 @@
           <div class="num">0{{number}}</div>
           <h3>{{this.heading}}</h3>
           <div class="desc">{{paragraphs this.description}}</div>
+          <a href="{{this.url}}" class="link">View service</a>
           {{#ifeq this.slug "transport-fleet"}}
           <a href="/contact?service={{this.slug}}" class="link">Book fleet</a>
           {{else}}
@@ -1216,6 +1217,12 @@
       {{else}}
       <p class="empty-note">Services coming soon</p>
       {{/each}}
+    </div>
+    <div class="section-cta">
+      <a href="/services" class="btn ghost" style="position:relative;">
+        <span class="btn-ring"></span>
+        <span class="btn-content"><i class="fa-solid fa-gears fa-ico" aria-hidden="true"></i>Explore services</span>
+      </a>
     </div>
   </div>
 </section>
