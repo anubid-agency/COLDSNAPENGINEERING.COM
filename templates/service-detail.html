@@ -1,0 +1,387 @@
+<style>
+  .services-hero {
+    background: var(--navy);
+    color: #fff;
+    padding: clamp(56px, 8vw, 96px) var(--pad) clamp(44px, 6vw, 72px);
+    text-align: center;
+  }
+  .services-hero .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .services-hero h1 {
+    color: #fff;
+    font-size: clamp(32px, 5vw, 56px);
+    margin: 0 0 14px;
+  }
+  .services-hero p {
+    color: #E2E8F0;
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+
+  .service-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .service-nav a {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .service-nav a::before {
+    content: "\2190";
+    transition: transform 0.2s;
+  }
+  .service-nav a:hover::before {
+    transform: translateX(-4px);
+  }
+
+  .service-detail {
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .service-detail .body {
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .service-detail .desc {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .service-detail .desc p { margin-bottom: 14px; }
+  .service-detail .desc p:last-child { margin-bottom: 0; }
+  .service-detail .desc ul { margin-bottom: 14px; }
+  .service-detail .desc ul:last-child { margin-bottom: 0; }
+  .service-detail .desc ul li { padding: 4px 0 4px 16px; position: relative; }
+  .service-detail .desc ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 13px;
+    width: 6px; height: 1px;
+    background: var(--blue);
+  }
+
+  .section-heading {
+    font-size: clamp(24px, 3vw, 34px);
+    color: var(--navy);
+    margin: 0 0 24px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .service-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(10, 30, 67, 0.08);
+  }
+  .svc-slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .svc-slider-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .svc-slider-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .svc-slider-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+  }
+  .svc-slider-dot {
+    background: transparent;
+    border: 0;
+    padding: 17px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svc-slider-dot::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--navy);
+    background: transparent;
+    display: block;
+    transition: background 0.2s;
+  }
+  .svc-slider-dot.is-active::before {
+    background: var(--navy);
+  }
+  .service-card .body {
+    padding: 24px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .service-card .num {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .service-card h3 {
+    font-size: 20px;
+    margin: 0 0 12px;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+  .service-card .desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .service-card .desc p { margin-bottom: 10px; }
+  .service-card .desc p:last-child { margin-bottom: 0; }
+  .service-card .desc ul { margin-bottom: 10px; }
+  .service-card .desc ul:last-child { margin-bottom: 0; }
+  .service-card .desc ul li { padding: 4px 0 4px 16px; position: relative; }
+  .service-card .desc ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px;
+    width: 6px; height: 1px;
+    background: var(--blue);
+  }
+  .service-card .link {
+    margin-top: auto;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .service-card .link::after { content: "\2192"; transition: transform 0.2s; }
+  .service-card:hover .link::after { transform: translateX(4px); }
+
+  .fa-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .cta-band {
+    background: var(--navy);
+    text-align: center;
+    padding: clamp(60px, 8vw, 100px) var(--pad);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band .wrap { position: relative; z-index: 1; }
+  .cta-band h2 { font-size: clamp(28px, 4vw, 44px); color: #fff; margin: 0 0 20px; }
+  .cta-band p { color: #B8C5D6; max-width: 620px; margin: 0 auto 36px; }
+  .cta-band .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+</style>
+
+<section class="services-hero" aria-labelledby="service-detail-heading">
+  <div class="wrap">
+    <span class="eyebrow">Service</span>
+    <h1 id="service-detail-heading">{{service.heading}}</h1>
+    {{#if service.parent}}
+    <p>{{service.parent.heading}}</p>
+    {{/if}}
+  </div>
+</section>
+
+<section id="service-overview" style="background:var(--tint);" aria-label="Service details">
+  <div class="wrap">
+    <nav class="service-nav" aria-label="Service navigation">
+      {{#if service.parent}}
+      <a href="{{service.parent.url}}">Back to {{service.parent.heading}}</a>
+      {{/if}}
+      <a href="/services">Back to Services</a>
+    </nav>
+
+    <div class="service-detail">
+      {{#if service.images}}
+      <div class="svc-slider-track">
+        {{#each service.images}}
+        <div class="svc-slider-slide">
+          {{#if @first}}
+          <img src="{{img this.public_id 1200}}" srcset="{{srcset this.public_id}}" alt="{{or this.alt ../service.heading}}" width="1200" height="750">
+          {{else}}
+          <img src="{{img this.public_id 1200}}" srcset="{{srcset this.public_id}}" alt="{{or this.alt ../service.heading}}" width="1200" height="750" loading="lazy">
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{#if service.images.1}}
+      <div class="svc-slider-dots">
+        {{#each service.images}}
+        {{#if @first}}
+        <button type="button" class="svc-slider-dot is-active" aria-label="Show image {{this.number}}"></button>
+        {{else}}
+        <button type="button" class="svc-slider-dot" aria-label="Show image {{this.number}}"></button>
+        {{/if}}
+        {{/each}}
+      </div>
+      {{/if}}
+      {{else}}
+      {{#if service.image}}
+      <div class="svc-slider-track">
+        <div class="svc-slider-slide">
+          <img src="{{img service.image.public_id 1200}}" srcset="{{srcset service.image.public_id}}" alt="{{or service.image.alt service.heading}}" width="1200" height="750">
+        </div>
+      </div>
+      {{/if}}
+      {{/if}}
+      <div class="body">
+        <div class="desc">{{paragraphs service.description}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{#if service.children}}
+<section id="sub-services" style="background:var(--white);" aria-labelledby="sub-services-heading">
+  <div class="wrap">
+    <h2 id="sub-services-heading" class="section-heading">Sub-services</h2>
+    <div class="services-grid">
+      {{#each service.children}}
+      <div class="service-card">
+        {{#if this.images}}
+        <div class="svc-slider-track">
+          {{#each this.images}}
+          <div class="svc-slider-slide">
+            {{#if @first}}
+            <img src="{{img this.public_id 800}}" srcset="{{srcset this.public_id}}" alt="{{or this.alt ../this.heading}}" width="600" height="375">
+            {{else}}
+            <img src="{{img this.public_id 800}}" srcset="{{srcset this.public_id}}" alt="{{or this.alt ../this.heading}}" width="600" height="375" loading="lazy">
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{#if this.images.1}}
+        <div class="svc-slider-dots">
+          {{#each this.images}}
+          {{#if @first}}
+          <button type="button" class="svc-slider-dot is-active" aria-label="Show image {{this.number}}"></button>
+          {{else}}
+          <button type="button" class="svc-slider-dot" aria-label="Show image {{this.number}}"></button>
+          {{/if}}
+          {{/each}}
+        </div>
+        {{/if}}
+        {{else}}
+        {{#if this.image}}
+        <div class="svc-slider-track">
+          <div class="svc-slider-slide">
+            <img src="{{img this.image.public_id 800}}" srcset="{{srcset this.image.public_id}}" alt="{{or this.image.alt this.heading}}" width="600" height="375" loading="lazy">
+          </div>
+        </div>
+        {{/if}}
+        {{/if}}
+        <div class="body">
+          <div class="num">0{{number}}</div>
+          <h3>{{this.heading}}</h3>
+          <div class="desc">{{paragraphs this.description}}</div>
+          {{#if this.has_page}}
+          <a href="{{this.url}}" class="link">View service</a>
+          {{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<section class="cta-band" aria-labelledby="services-cta-heading">
+  <div class="wrap">
+    <h2 id="services-cta-heading">Need a quote or site inspection?</h2>
+    <p>Reach out to our Luzira or Mutungo teams for diagnostics, maintenance contracts, or fleet bookings.</p>
+    <div class="actions">
+      <a href="/contact" class="btn"><i class="fa-solid fa-file-lines fa-ico" aria-hidden="true"></i>Request a Quote</a>
+      {{#if site.phone_primary_tel}}
+      <a href="{{site.phone_primary_tel}}" class="btn ghost light" style="position:relative;">
+        <span class="btn-ring"></span>
+        <span class="btn-content"><i class="fa-solid fa-phone fa-ico" aria-hidden="true"></i>Call {{site.phone_primary}}</span>
+      </a>
+      {{/if}}
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var sliders = document.querySelectorAll('.service-detail, .service-card');
+  sliders.forEach(function (container) {
+    var track = container.querySelector('.svc-slider-track');
+    var dots = container.querySelectorAll('.svc-slider-dot');
+    if (!track || !dots.length) return;
+
+    track.addEventListener('scroll', function () {
+      if (!track.clientWidth) return;
+      var index = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === index);
+      });
+    }, { passive: true });
+
+    dots.forEach(function (dot, index) {
+      dot.addEventListener('click', function () {
+        track.scrollTo({
+          left: index * track.clientWidth,
+          behavior: 'smooth'
+        });
+      });
+    });
+  });
+})();
+</script>
