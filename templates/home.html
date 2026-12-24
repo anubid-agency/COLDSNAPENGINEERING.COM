@@ -811,7 +811,29 @@
       transform: translate3d(0, 0, 0) scale(42);
     }
   }
-
+.btn-clipped {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--blue);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    min-height: 44px;
+    border: 0;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-clipped:hover {
+    background: var(--navy);
+    color: #fff;
+    transform: translateY(-2px);
+  }
   #intro svg {
     display: block;
     margin: 0 auto clamp(6px, 1.5vh, 14px);
@@ -1218,11 +1240,8 @@
       <p class="empty-note">Services coming soon</p>
       {{/each}}
     </div>
-    <div class="section-cta">
-      <a href="/services" class="btn ghost" style="position:relative;">
-        <span class="btn-ring"></span>
-        <span class="btn-content"><i class="fa-solid fa-gears fa-ico" aria-hidden="true"></i>Explore services</span>
-      </a>
+ <div class="section-cta">
+      <a href="/services" class="btn-clipped"><i class="fa-solid fa-gears fa-ico" aria-hidden="true"></i>Explore services</a>
     </div>
   </div>
 </section>
