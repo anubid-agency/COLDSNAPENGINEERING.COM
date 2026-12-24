@@ -25,7 +25,7 @@
     "sitemap": { "static": true }
   },
   {
-    "path": "/service/:slug",
+    "path": "/services/:slug",
     "template": "service",
     "layout": "_layout",
     "data": ["settings", "service"],
@@ -35,7 +35,7 @@
     "og_image": "{{service.image.public_id}}",
     "breadcrumbs": [
       { "name": "Home", "path": "/" },
-      { "name": "service", "path": "/service" },
+      { "name": "Services", "path": "/services" },
       { "name": "{{service.heading}}", "path": "{{service.url}}" }
     ],
     "jsonld": ["organization", "service", "breadcrumb"],
